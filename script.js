@@ -1,27 +1,61 @@
-// JavaScript for Brog Studio website
+document.addEventListener('DOMContentLoaded', () => {
+    // Menu Toggle Logic
+    const menuToggle = document.getElementById('menu-toggle');
+    const closeMenu = document.querySelector('.close-menu');
+    const menuOverlay = document.getElementById('menu-overlay');
+    const navLinks = document.querySelectorAll('.nav-link');
 
-function updateTime() {
-    const dateElement = document.getElementById('date');
-    const timeElement = document.getElementById('time');
+    function toggleMenu() {
+        menuOverlay.classList.toggle('active');
+        document.body.style.overflow = menuOverlay.classList.contains('active') ? 'hidden' : '';
+    }
 
-    const now = new Date();
+    if (menuToggle) {
+        menuToggle.addEventListener('click', toggleMenu);
+    }
 
-    const options = { month: 'long', day: 'numeric' };
-    dateElement.textContent = now.toLocaleDateString('en-US', options);
+    if (closeMenu) {
+        closeMenu.addEventListener('click', toggleMenu);
+    }
 
-    timeElement.textContent = now.toLocaleTimeString('en-US', { hour12: false });
-}
+    // Close menu when clicking a link
+    navLinks.forEach(link => {
+        link.addEventListener('click', toggleMenu);
+    });
 
-setInterval(updateTime, 1000);
-updateTime();
+    // Scroll Animations (Intersection Observer)
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+    };
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.remove('hidden');
-        }
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                // Optional: Stop observing once visible to run animation only once
+                // observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    const fadeElements = document.querySelectorAll('.fade-in-up');
+    fadeElements.forEach(el => observer.observe(el));
+
+    // Smooth Scrolling for Anchors (handled by CSS, but JS backup for older browsers)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
     });
 });
-
-const hiddenElements = document.querySelectorAll('.hidden');
-hiddenElements.forEach((el) => observer.observe(el));
