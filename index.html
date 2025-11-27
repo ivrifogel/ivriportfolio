@@ -5,84 +5,317 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brog Studio</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header>
+
+    <!-- Navigation Overlay -->
+    <div id="menu-overlay">
+        <div class="menu-content">
+            <button class="close-menu" aria-label="Close Menu">&times;</button>
+            <nav class="overlay-nav">
+                <a href="#hero" class="nav-link">Home</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="menu-footer">
+                <div class="contact-info">
+                    <a href="mailto:hello@brog.com">hello@brog.com</a>
+                    <a href="tel:+15108956500">(510) 895-6500</a>
+                </div>
+                <div class="socials">
+                    <a href="#">X.com</a>
+                    <a href="#">Dribbble</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
         <div class="logo">BROG®</div>
-        <nav>
-            <ul>
-                <li><a href="#">Email</a></li>
-                <li><a href="#">Phone</a></li>
-                <li><a href="#">Location</a></li>
-            </ul>
-        </nav>
+        <div class="header-right">
+            <button id="menu-toggle" class="menu-btn">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </header>
 
     <main>
-        <section class="hero" style="background-image: url('images/IOJt5fgB3Aq1kSZsd5Ceo1vFVo.png');">
-            <h1>Brog Studio®</h1>
-            <p id="date"></p>
-            <p id="time"></p>
-            <ul>
-                <li><a href="#">X.com</a></li>
-                <li><a href="#">Dribble</a></li>
-                <li><a href="#">Instagram</a></li>
-                <li><a href="#">Linkedin</a></li>
-            </ul>
-        </section>
-
-        <section class="who-we-are hidden">
-            <h2>Who We Are</h2>
-            <p>We are a digital design and branding agency based in London. We create amazing experiences for our clients.</p>
-        </section>
-
-        <section class="services hidden">
-            <h2>Our Services</h2>
-            <ul>
-                <li>Branding</li>
-                <li>UI/UX Design</li>
-                <li>Web Development</li>
-                <li>Mobile App Development</li>
-            </ul>
-        </section>
-
-        <section class="logos">
-            <div class="logos-slider">
-                <img src="https://via.placeholder.com/150x50" alt="logo">
-                <img src="https://via.placeholder.com/150x50" alt="logo">
-                <img src="https://via.placeholder.com/150x50" alt="logo">
-                <img src="https://via.placeholder.com/150x50" alt="logo">
-                <img src="https://via.placeholder.com/150x50" alt="logo">
-                <img src="https://via.placeholder.com/150x50" alt="logo">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-bg">
+                <img src="https://framerusercontent.com/images/IOJt5fgB3Aq1kSZsd5Ceo1vFVo.png" alt="Brog Studio Hero">
+            </div>
+            <div class="hero-content fade-in-up">
+                <h1>We build business solutions that drive real growth — efficient, scalable, and profit-focused.</h1>
             </div>
         </section>
 
-        <section class="our-work hidden">
-            <h2>Our Work</h2>
-            <div class="gallery">
-                <img src="https://via.placeholder.com/400x300" alt="project">
-                <img src="https://via.placeholder.com/400x300" alt="project">
-                <img src="https://via.placeholder.com/400x300" alt="project">
-                <img src="https://via.placeholder.com/400x300" alt="project">
+        <!-- Commitment Section -->
+        <section id="commitment" class="commitment-section">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-number">(01)</span>
+                    <h2>Our Commitment</h2>
+                </div>
+                <div class="commitment-text fade-in-up">
+                    <p>We create digital experiences where design meets purpose — blending innovation with clarity. Every interaction is crafted to feel seamless, intuitive, and meaningful.</p>
+                </div>
+
+                <div class="stats-grid fade-in-up">
+                    <div class="stat-item">
+                        <span class="stat-value">$50M+</span>
+                        <span class="stat-label">Client Revenue</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">98%</span>
+                        <span class="stat-label">Client Retention</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">5★</span>
+                        <span class="stat-label">Client Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logo Marquee -->
+            <div class="logo-marquee fade-in-up">
+                <div class="marquee-content">
+                    <img src="https://framerusercontent.com/images/NNqxclHeP68nlDuIamCrOVhEU.png" alt="Client Logo">
+                    <img src="https://framerusercontent.com/images/ftbT1yo603WqnhjpGj71tTfBhM.png" alt="Client Logo">
+                    <img src="https://framerusercontent.com/images/SpLrQ65QasF4N7etGkmNcvxEuk.png" alt="Client Logo">
+                    <img src="https://framerusercontent.com/images/xtfT9KYo3pWtqV8vn3gp54qbxYc.png" alt="Client Logo">
+                    <img src="https://framerusercontent.com/images/ShW68x7UBlhVTQpfbU3jG83J4.png" alt="Client Logo">
+                    <!-- Duplicate for infinite loop -->
+                    <img src="https://framerusercontent.com/images/NNqxclHeP68nlDuIamCrOVhEU.png" alt="Client Logo">
+                    <img src="https://framerusercontent.com/images/ftbT1yo603WqnhjpGj71tTfBhM.png" alt="Client Logo">
+                    <img src="https://framerusercontent.com/images/SpLrQ65QasF4N7etGkmNcvxEuk.png" alt="Client Logo">
+                    <img src="https://framerusercontent.com/images/xtfT9KYo3pWtqV8vn3gp54qbxYc.png" alt="Client Logo">
+                    <img src="https://framerusercontent.com/images/ShW68x7UBlhVTQpfbU3jG83J4.png" alt="Client Logo">
+                </div>
             </div>
         </section>
 
-        <section class="testimonials hidden">
-            <h2>What Our Clients Say</h2>
-            <blockquote>
-                <p>"Brog Studio is the best design agency I've ever worked with. They are creative, professional, and always deliver on time."</p>
-                <cite>John Doe, CEO of Example Inc.</cite>
-            </blockquote>
+        <!-- Projects Section -->
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-number">(02)</span>
+                    <h2>Projects</h2>
+                </div>
+                <div class="projects-intro fade-in-up">
+                    <h3>Latest Works</h3>
+                    <p>We craft digital products that speak for themselves — simple, fast, and user-focused.</p>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <article class="project-card fade-in-up">
+                        <div class="project-image">
+                            <img src="https://framerusercontent.com/images/FtLqkZe3KwZWnfRLOTtcw7gbCMg.png" alt="Urban Glow">
+                        </div>
+                        <div class="project-info">
+                            <h3>Urban Glow</h3>
+                            <span class="year">2025</span>
+                            <span class="category">Portfolio</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-card fade-in-up">
+                        <div class="project-image">
+                            <img src="https://framerusercontent.com/images/cAZRVl7cb12y0JvqyBTcP8X8Y.png" alt="Lunaris Health">
+                        </div>
+                        <div class="project-info">
+                            <h3>Lunaris Health</h3>
+                            <span class="year">2025</span>
+                            <span class="category">Web Design</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="project-card fade-in-up">
+                        <div class="project-image">
+                            <img src="https://framerusercontent.com/images/ENQulVrcO6bJqZGZdxbv3zX18.png" alt="Voltara">
+                        </div>
+                        <div class="project-info">
+                            <h3>Voltara</h3>
+                            <span class="year">2025</span>
+                            <span class="category">Design</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="project-card fade-in-up">
+                        <div class="project-image">
+                            <img src="https://framerusercontent.com/images/kwiEPVb1yAyGWAYc0oUsCtvMdg.png" alt="Lumeo">
+                        </div>
+                        <div class="project-info">
+                            <h3>Lumeo</h3>
+                            <span class="year">2024</span>
+                            <span class="category">Visual Identity</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </section>
 
-        <section class="cta hidden">
-            <h2>Let's work together</h2>
-            <a href="#">Get in touch</a>
+        <!-- Process Section -->
+        <section id="process" class="process-section">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-number">(03)</span>
+                    <h2>Why Choose Brog</h2>
+                </div>
+
+                <div class="process-grid">
+                    <div class="process-step fade-in-up">
+                        <h3>Strategy & Research</h3>
+                        <p>We begin by shaping tailored strategies and performing in-depth research to reveal critical insights.</p>
+                    </div>
+                    <div class="process-step fade-in-up">
+                        <h3>Design & Prototype</h3>
+                        <p>We transform ideas into engaging designs and functional prototypes that bring your vision to life.</p>
+                    </div>
+                    <div class="process-step fade-in-up">
+                        <h3>Build, Test & Optimize</h3>
+                        <p>We craft reliable solutions, perform thorough testing, and fine-tune for top performance.</p>
+                    </div>
+                    <div class="process-step fade-in-up">
+                        <h3>Launch & Support</h3>
+                        <p>We launch with precision and provide ongoing support to help your product grow.</p>
+                    </div>
+                </div>
+            </div>
         </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-number">(04)</span>
+                    <h2>Our Services</h2>
+                </div>
+
+                <div class="services-list">
+                    <div class="service-item fade-in-up">
+                        <span class="service-num">01</span>
+                        <div class="service-details">
+                            <h3>Art Direction</h3>
+                            <p>Creative and cohesive art direction that defines your brand’s visual story.</p>
+                            <ul class="sub-services">
+                                <li>Visual Concept</li>
+                                <li>Style Development</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-item fade-in-up">
+                        <span class="service-num">02</span>
+                        <div class="service-details">
+                            <h3>Brand Identity</h3>
+                            <p>Distinctive branding that reflects your core values and connects with your audience.</p>
+                            <ul class="sub-services">
+                                <li>Animation Strategy</li>
+                                <li>Storyboarding</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-item fade-in-up">
+                        <span class="service-num">03</span>
+                        <div class="service-details">
+                            <h3>Motion Direction</h3>
+                            <p>Dynamic motion design that adds life and emotion to your visuals.</p>
+                            <ul class="sub-services">
+                                <li>Visual Effects</li>
+                                <li>Sound Design</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-item fade-in-up">
+                        <span class="service-num">04</span>
+                        <div class="service-details">
+                            <h3>Framer Sites</h3>
+                            <p>Modern, responsive, and high-performance Framer websites built to impress.</p>
+                            <ul class="sub-services">
+                                <li>CMS Integration</li>
+                                <li>SEO Optimization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <div class="container">
+                <div class="section-header fade-in-up">
+                    <span class="section-number">(05)</span>
+                    <h2>FAQ</h2>
+                </div>
+
+                <div class="faq-list">
+                    <details class="faq-item fade-in-up">
+                        <summary>What is your typical turnaround time?</summary>
+                        <div class="faq-content">
+                            <p>Our typical timeline varies by project scope, but generally ranges from 4-8 weeks.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item fade-in-up">
+                        <summary>Do you offer custom design solutions?</summary>
+                        <div class="faq-content">
+                            <p>Yes, everything we build is custom-tailored to your specific business needs and brand identity.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item fade-in-up">
+                        <summary>What industries do you specialize in?</summary>
+                        <div class="faq-content">
+                            <p>We work across various sectors including tech, fashion, finance, and lifestyle brands.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <footer>
-        <p>&copy; 2023 Brog Studio. All rights reserved.</p>
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container fade-in-up">
+            <div class="contact-header">
+                <h2>Have a project in mind?</h2>
+                <a href="mailto:hello@brog.com" class="cta-button">Let's Talk</a>
+            </div>
+
+            <div class="footer-links">
+                <div class="col">
+                    <h3>Contact</h3>
+                    <a href="mailto:hello@brog.com">hello@brog.com</a>
+                    <a href="tel:+15108956500">(510) 895-6500</a>
+                </div>
+                <div class="col">
+                    <h3>Socials</h3>
+                    <a href="#">X.com</a>
+                    <a href="#">Dribbble</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Brog Studio. All rights reserved.</p>
+                <div class="created-by">
+                   Created by OCTU Design
+                </div>
+            </div>
+        </div>
     </footer>
 
     <script src="script.js"></script>
