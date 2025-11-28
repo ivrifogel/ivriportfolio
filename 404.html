@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Not Found - Brog Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; cursor: none; }
+        .cursor-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #333;
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            will-change: top, left, transform;
+        }
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        .lenis.lenis-scrolling iframe { pointer-events: none; }
+    </style>
+</head>
+<body class="antialiased text-black bg-white selection:bg-black selection:text-white">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 flex justify-between items-start p-6 md:p-8 text-xs md:text-sm bg-white/90 backdrop-blur-sm border-b border-gray-100">
+        <a href="index.html" class="flex items-center gap-2 font-bold text-lg tracking-tight cursor-pointer">
+            <div class="relative w-5 h-5">
+                <div class="absolute inset-0 bg-black rounded-full"></div>
+                <div class="absolute top-1/2 left-0 w-full h-0.5 bg-white"></div>
+            </div>
+            BROG®
+        </a>
+
+        <div class="hidden md:flex gap-12 text-gray-500">
+            <div>
+                <p class="opacity-60 mb-1">Email</p>
+                <a href="mailto:Hello@brog.com" class="hover:text-black transition">Hello@brog.com</a>
+            </div>
+            <div>
+                <p class="opacity-60 mb-1">Phone</p>
+                <a href="tel:5108956500" class="hover:text-black transition">(510) 895-6500</a>
+            </div>
+            <div>
+                <p class="opacity-60 mb-1">Location</p>
+                <p>Based in London</p>
+            </div>
+        </div>
+
+        <button class="flex flex-col gap-1.5 items-end cursor-pointer group">
+            <div class="w-8 h-0.5 bg-black transition-all group-hover:w-10"></div>
+            <div class="w-6 h-0.5 bg-black transition-all group-hover:w-10"></div>
+        </button>
+    </nav>
+
+        <section class="flex flex-col items-center justify-center min-h-[60vh] text-center px-6 md:px-10 pt-40 pb-24">
+            <h1 class="text-9xl font-bold mb-4">404</h1>
+    <h2 class="text-3xl font-medium mb-6">Page Not Found</h2>
+    <p class="mb-10 text-gray-600 max-w-md">The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.</p>
+            <a href="index.html" class="mt-8 inline-block px-8 py-3 bg-black text-white rounded-full font-medium hover:bg-gray-800 transition">Back to Home</a>
+        </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#050505] text-white pt-24 px-6 md:px-10 pb-6">
+        <div class="max-w-[1600px] mx-auto">
+             <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 border-b border-gray-800 pb-20">
+                <!-- Links -->
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-12 lg:pl-0 pt-10">
+                    <div>
+                        <h4 class="text-gray-500 text-xs mb-6 uppercase tracking-wider">Navigation</h4>
+                        <ul class="space-y-4 text-sm">
+                            <li><a href="index.html" class="hover:text-gray-300 transition">Home ↗</a></li>
+                            <li><a href="projects.html" class="hover:text-gray-300 transition">Projects ↗</a></li>
+                            <li><a href="contact.html" class="hover:text-gray-300 transition">Contact ↗</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+             <div class="flex justify-between items-center mt-8 text-sm text-gray-500">
+                <p>&copy; 2025 BROG&reg;</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <script>
+        // Custom Cursor
+        if (!document.getElementById('cursor-dot')) {
+            const cursorDot = document.createElement('div');
+            cursorDot.id = 'cursor-dot';
+            cursorDot.className = 'cursor-dot';
+            document.body.appendChild(cursorDot);
+
+            let mouseX = 0, mouseY = 0;
+            let cursorX = 0, cursorY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            function animateCursor() {
+                cursorX += (mouseX - cursorX) * 0.15;
+                cursorY += (mouseY - cursorY) * 0.15;
+                cursorDot.style.transform = `translate(${cursorX}px, ${cursorY}px) translate(-50%, -50%)`;
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+        }
+
+        // Initialize Lenis
+        if (typeof Lenis !== 'undefined') {
+            const lenis = new Lenis({
+                duration: 2.5,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                direction: 'vertical',
+                gestureDirection: 'vertical',
+                smooth: true,
+                mouseMultiplier: 0.8,
+                smoothTouch: false,
+                touchMultiplier: 2,
+            })
+
+            function raf(time) {
+                lenis.raf(time)
+                requestAnimationFrame(raf)
+            }
+
+            requestAnimationFrame(raf)
+        }
+    </script>
+</body>
+</html>
