@@ -6,6 +6,7 @@
     <title>Brog Studio - Digital Agency</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; }
@@ -17,13 +18,33 @@
         /* Smooth fade in for elements */
         .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(20px); }
         @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+        html.lenis, html.lenis body {
+          height: auto;
+        }
+
+        .lenis.lenis-smooth {
+          scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+          overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+          overflow: hidden;
+        }
+
+        .lenis.lenis-scrolling iframe {
+          pointer-events: none;
+        }
     </style>
 </head>
 <body class="antialiased text-black bg-white selection:bg-black selection:text-white">
 
     <!-- NAVIGATION -->
-    <nav class="fixed top-0 w-full z-50 flex justify-between items-start p-6 md:p-8 text-xs md:text-sm mix-blend-difference text-white">
-        <a href="" class="flex items-center gap-2 font-bold text-lg tracking-tight cursor-pointer">
+    <nav id="main-nav" class="fixed top-0 w-full z-50 flex justify-between items-start p-6 md:p-8 text-xs md:text-sm mix-blend-difference text-white transition-colors duration-500">
+        <a href="index.html" class="flex items-center gap-2 font-bold text-lg tracking-tight cursor-pointer">
             <div class="relative w-5 h-5">
                 <div class="absolute inset-0 bg-white rounded-full"></div>
                 <div class="absolute top-1/2 left-0 w-full h-0.5 bg-black"></div>
@@ -31,31 +52,29 @@
             BROG®
         </a>
 
-        <div class="hidden md:flex gap-12 text-gray-200">
-            <div>
-                <p class="opacity-60 mb-1">Email</p>
-                <a href="mailto:Hello@brog.com" class="hover:text-white transition">Hello@brog.com</a>
+        <div class="flex gap-12 items-start">
+            <div class="hidden md:flex gap-12 text-gray-200 text-right">
+                <div>
+                    <p class="opacity-60 mb-1">Email</p>
+                    <a href="mailto:Hello@brog.com" class="hover:text-white transition">Hello@brog.com</a>
+                </div>
+                <div>
+                    <p class="opacity-60 mb-1">Location</p>
+                    <p>Based in London</p>
+                </div>
             </div>
-            <div>
-                <p class="opacity-60 mb-1">Phone</p>
-                <a href="tel:5108956500" class="hover:text-white transition">(510) 895-6500</a>
-            </div>
-            <div>
-                <p class="opacity-60 mb-1">Location</p>
-                <p>Based in London</p>
-            </div>
-        </div>
 
-        <button class="flex flex-col gap-1.5 items-end cursor-pointer group">
-            <div class="w-8 h-0.5 bg-white transition-all group-hover:w-10"></div>
-            <div class="w-6 h-0.5 bg-white transition-all group-hover:w-10"></div>
-        </button>
+            <button class="flex flex-col gap-1.5 items-end cursor-pointer group">
+                <div class="w-8 h-0.5 bg-white transition-all group-hover:w-10"></div>
+                <div class="w-6 h-0.5 bg-white transition-all group-hover:w-10"></div>
+            </button>
+        </div>
     </nav>
 
     <!-- 01. HERO SECTION -->
     <header class="relative w-full h-screen bg-[#0a192f] text-white overflow-hidden flex flex-col justify-end pb-12 px-6 md:px-10">
         <!-- Background & Overlay -->
-        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2864&auto=format&fit=crop"
+        <img src="images/NZD-Portfolio-Hero-S.jpg"
              alt="Hero Background"
              class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay">
         <div class="absolute inset-0 bg-gradient-to-b from-[#0f172a]/30 to-[#0f172a]/90"></div>
@@ -171,43 +190,43 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
             <!-- Item 1 -->
             <a href="urban-glow.html" class="group cursor-pointer">
-                <div class="aspect-[4/3] bg-gray-100 overflow-hidden mb-4 relative">
+                <div class="aspect-square bg-gray-100 overflow-hidden mb-4 relative rounded-3xl">
                     <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
                 </div>
-                <div class="flex justify-between items-center border-t border-black pt-4">
+                <div class="flex justify-between items-center pt-4">
                     <h3 class="text-xl font-medium">Urban Glow</h3>
                     <span class="text-sm font-mono">2025</span>
                 </div>
             </a>
             <!-- Item 2 -->
-            <a href="projects.html" class="group cursor-pointer">
-                <div class="aspect-[4/3] bg-red-900 overflow-hidden mb-4 relative">
+            <a href="lunaris-health.html" class="group cursor-pointer">
+                <div class="aspect-square bg-red-900 overflow-hidden mb-4 relative rounded-3xl">
                     <img src="https://images.unsplash.com/photo-1618331835717-801e976710b2?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
                     <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
                          <div class="w-12 h-2 bg-white rounded-full"></div>
                     </div>
                 </div>
-                <div class="flex justify-between items-center border-t border-black pt-4">
+                <div class="flex justify-between items-center pt-4">
                     <h3 class="text-xl font-medium">Lunaris Health</h3>
                     <span class="text-sm font-mono">2025</span>
                 </div>
             </a>
             <!-- Item 3 -->
-            <a href="projects.html" class="group cursor-pointer">
-                <div class="aspect-[4/3] bg-green-200 overflow-hidden mb-4">
+            <a href="voltara.html" class="group cursor-pointer">
+                <div class="aspect-square bg-green-200 overflow-hidden mb-4 rounded-3xl">
                     <img src="https://images.unsplash.com/photo-1596484552993-8b77054f9d63?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
                 </div>
-                <div class="flex justify-between items-center border-t border-black pt-4">
+                <div class="flex justify-between items-center pt-4">
                     <h3 class="text-xl font-medium">Voltara</h3>
                     <span class="text-sm font-mono">2025</span>
                 </div>
             </a>
             <!-- Item 4 -->
-            <a href="projects.html" class="group cursor-pointer">
-                <div class="aspect-[4/3] bg-gray-800 overflow-hidden mb-4">
+            <a href="lumeo.html" class="group cursor-pointer">
+                <div class="aspect-square bg-gray-800 overflow-hidden mb-4 rounded-3xl">
                     <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
                 </div>
-                <div class="flex justify-between items-center border-t border-black pt-4">
+                <div class="flex justify-between items-center pt-4">
                     <h3 class="text-xl font-medium">Lumeo</h3>
                     <span class="text-sm font-mono">2024</span>
                 </div>
@@ -406,7 +425,7 @@
                     <div>
                         <h4 class="text-gray-500 text-xs mb-6 uppercase tracking-wider">Navigation</h4>
                         <ul class="space-y-4 text-sm">
-                            <li><a href="" class="hover:text-gray-300 transition">Home ↗</a></li>
+                            <li><a href="index.html" class="hover:text-gray-300 transition">Home ↗</a></li>
                             <li><a href="projects.html" class="hover:text-gray-300 transition">Projects ↗</a></li>
                             <li><a href="contact.html" class="hover:text-gray-300 transition">Contact ↗</a></li>
                         </ul>
@@ -414,9 +433,9 @@
                     <div>
                         <h4 class="text-gray-500 text-xs mb-6 uppercase tracking-wider">Priority</h4>
                         <ul class="space-y-4 text-sm">
-                            <li><a href="#" class="hover:text-gray-300 transition">Terms And Conditions ↗</a></li>
-                            <li><a href="#" class="hover:text-gray-300 transition">Privacy & Policy ↗</a></li>
-                            <li><a href="#" class="hover:text-gray-300 transition">404 ↗</a></li>
+                            <li><a href="terms.html" class="hover:text-gray-300 transition">Terms And Conditions ↗</a></li>
+                            <li><a href="privacy.html" class="hover:text-gray-300 transition">Privacy & Policy ↗</a></li>
+                            <li><a href="404.html" class="hover:text-gray-300 transition">404 ↗</a></li>
                         </ul>
                     </div>
                 </div>
@@ -440,6 +459,39 @@
 
     <script>
         lucide.createIcons();
+
+        // Initialize Lenis for smooth scrolling
+        const lenis = new Lenis({
+            duration: 2.0,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+
+        requestAnimationFrame(raf)
+
+        // Header Background Toggle
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > window.innerHeight) {
+                nav.classList.add('bg-[#0a192f]', 'py-4', 'shadow-lg');
+                nav.classList.remove('mix-blend-difference', 'p-6', 'md:p-8');
+                nav.classList.add('p-4', 'md:p-6');
+            } else {
+                nav.classList.remove('bg-[#0a192f]', 'py-4', 'shadow-lg');
+                nav.classList.add('mix-blend-difference', 'p-6', 'md:p-8');
+                nav.classList.remove('p-4', 'md:p-6');
+            }
+        });
     </script>
 </body>
 </html>
