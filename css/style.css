@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
     --bg-color: #ffffff;
@@ -19,6 +19,11 @@
     --spacing-lg: 32px;
     --spacing-xl: 64px;
     --spacing-xxl: 120px;
+
+    /* Hero Specific */
+    --hero-text-color: #ffffff;
+    --hero-bg-start: #1a1a2e; /* Dark Blue placeholder */
+    --hero-bg-end: #000000;
 }
 
 * {
@@ -78,11 +83,7 @@ img {
     border-bottom: 1px solid var(--border-color);
 }
 
-.grid {
-    display: grid;
-    gap: var(--spacing-lg);
-}
-
+.grid { display: grid; gap: var(--spacing-lg); }
 .grid-2 { grid-template-columns: 1fr 1fr; }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
 .grid-4 { grid-template-columns: repeat(4, 1fr); }
@@ -109,20 +110,18 @@ img {
     color: var(--bg-color);
 }
 
-/* Header */
+/* -----------------------------------------------------------------
+   Header
+----------------------------------------------------------------- */
 header {
-    position: fixed;
+    position: absolute; /* Sits on top of hero */
     top: 0;
     left: 0;
     width: 100%;
-    padding: 20px 0;
+    padding: 30px 0;
     z-index: 100;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(5px);
-    transition: border-color 0.3s;
-}
-header.scrolled {
-    border-bottom: 1px solid var(--border-color);
+    background: transparent;
+    color: #fff; /* White text on hero */
 }
 
 .header-inner {
@@ -132,27 +131,85 @@ header.scrolled {
 }
 
 .logo {
-    font-weight: 600;
-    font-size: 1.2rem;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #fff;
+    letter-spacing: -0.02em;
 }
 
+/* Header Contact Blocks */
+.header-contact {
+    display: flex;
+    gap: 60px;
+}
+.contact-item {
+    display: flex;
+    flex-direction: column;
+}
+.contact-item .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 4px;
+}
+.contact-item .value {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.desktop-only {
+    display: flex;
+}
+
+/* Hamburger Menu Icon */
 .menu-trigger {
     cursor: pointer;
-    font-size: 1rem;
-    position: fixed;
-    right: 48px; /* Move slightly inward */
-    top: 24px;
-    z-index: 2000;
-    text-transform: uppercase;
     background: transparent;
     border: none;
     padding: 10px;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+.hamburger-box {
+    width: 30px;
+    height: 14px;
+    position: relative;
+}
+.hamburger-inner {
+    top: 50%;
+    margin-top: -1px;
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #fff;
+    position: absolute;
+    transition: transform 0.15s ease;
+}
+.hamburger-inner::before, .hamburger-inner::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #fff;
+    position: absolute;
+}
+.hamburger-inner::before { top: -6px; }
+.hamburger-inner::after { bottom: -6px; display: none; /* Making it 2 lines as requested/implied or standard hamburger is 3, user said 'Menu' text before, now icon. 2 lines is common for modern */ }
+/* Wait, standard is 3 lines usually, but "Two lines" was in my thought process. I'll stick to a standard 2-line menu if that's the style.
+   Actually, let's make it 2 lines.
+*/
+.hamburger-inner {
+    background-color: transparent; /* Hide middle line if we want 2 lines? No, let's do top and bottom */
+}
+.hamburger-inner::before { top: -4px; background-color: #fff; }
+.hamburger-inner::after { top: 4px; background-color: #fff; display: block; }
 
-/* Menu Overlay (Dark Theme) */
+
+/* -----------------------------------------------------------------
+   Menu Overlay (Dark Theme)
+----------------------------------------------------------------- */
 .menu-overlay {
     position: fixed;
     top: 0;
@@ -161,14 +218,13 @@ header.scrolled {
     height: 100vh;
     background-color: var(--menu-bg);
     color: var(--menu-text);
-    z-index: 1500; /* Ensure it covers everything else but NOT the trigger */
+    z-index: 1500;
     display: flex;
     flex-direction: column;
     justify-content: center;
     padding: var(--spacing-xl);
     transform: translateY(-100%);
     transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
-    /* No pointer events manipulation here, rely on stacking context */
 }
 
 .menu-overlay.active {
@@ -232,30 +288,126 @@ header.scrolled {
     cursor: pointer;
 }
 
-/* Hero Section */
+/* -----------------------------------------------------------------
+   Hero Section
+----------------------------------------------------------------- */
 .hero-section {
-    padding-top: 160px;
-    padding-bottom: 80px;
-    min-height: 90vh;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    color: #fff;
     display: flex;
     flex-direction: column;
+    justify-content: center;
+}
+
+.hero-bg-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1e3a8a 0%, #000000 70%); /* Deep blue to black */
+    z-index: -1;
+}
+
+.hero-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 80px; /* Space for header */
+}
+
+.hero-title-wrapper {
+    display: flex;
     justify-content: space-between;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    margin-top: 40px;
 }
 
-.hero-main h1 {
-    font-size: 15vw; /* Massive scaling text like original */
-    line-height: 0.9;
-    letter-spacing: -0.04em;
-    margin-bottom: 40px;
+.hero-title {
+    font-size: 14vw; /* Massive */
+    font-weight: 700;
+    line-height: 0.8;
+    color: #fff;
+    z-index: 1; /* Behind image? Or in front? "Back to back" implies models are central. Let's put text slightly behind or inline */
 }
 
-/* Marquee */
+.hero-image-wrapper {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2; /* Image on top of text or strictly between? */
+    width: 30vw; /* Adjust based on image aspect ratio */
+    max-width: 500px;
+}
+
+.hero-img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px; /* Optional */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.hero-overlays {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through */
+}
+
+.hero-services-list {
+    position: absolute;
+    left: 5%;
+    bottom: 15%;
+    text-align: left;
+    pointer-events: auto;
+}
+.hero-services-list li {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+}
+
+.hero-description {
+    position: absolute;
+    right: 5%;
+    bottom: 25%;
+    max-width: 300px;
+    text-align: right;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    pointer-events: auto;
+}
+
+.hero-badge {
+    position: absolute;
+    right: 5%;
+    bottom: 5%;
+    font-size: 0.75rem;
+    opacity: 0.6;
+    letter-spacing: 0.1em;
+}
+
+
+/* -----------------------------------------------------------------
+   Marquee
+----------------------------------------------------------------- */
 .marquee-container {
     overflow: hidden;
     white-space: nowrap;
     padding: 40px 0;
     border-top: 1px solid var(--border-color);
     border-bottom: 1px solid var(--border-color);
+    background: #fff;
 }
 .marquee-content {
     display: inline-block;
@@ -274,7 +426,9 @@ header.scrolled {
     100% { transform: translateX(-50%); }
 }
 
-/* Section specific */
+/* -----------------------------------------------------------------
+   Section General
+----------------------------------------------------------------- */
 .section-header {
     display: flex;
     justify-content: space-between;
@@ -288,23 +442,84 @@ header.scrolled {
     color: var(--secondary-text);
 }
 
-/* Projects */
-.project-card {
-    display: block;
+/* Projects Section Specifics */
+.project-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: flex-end;
+}
+
+.project-header-left {
+    /* Holds label and huge text */
+}
+
+.project-header-right {
+    padding-bottom: 10px; /* Optical alignment with huge text baseline */
+}
+
+.display-text {
+    font-size: 8vw; /* Large fluid type */
+    line-height: 0.9;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+}
+
+.mb-4 { margin-bottom: 16px; }
+.mb-8 { margin-bottom: 32px; }
+.mb-12 { margin-bottom: 64px; }
+.block { display: block; }
+
+.separator-line {
+    width: 100%;
+    height: 1px;
+    background: var(--border-color);
     margin-bottom: 60px;
 }
+
+.pill-btn {
+    border-radius: 50px;
+    padding: 12px 32px;
+}
+
+/* Projects Cards */
+.project-card {
+    display: block;
+    /* Grid gap handles spacing */
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-image {
+    transform: scale(0.98);
+}
+
 .project-image {
     width: 100%;
-    height: 600px;
+    height: 400px; /* Smaller height for grid view */
     object-fit: cover;
     margin-bottom: 20px;
     border-radius: 4px;
     background: #f0f0f0;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 .project-info {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+}
+
+/* Responsive adjustments for Projects */
+@media (max-width: 768px) {
+    .project-header-grid {
+        grid-template-columns: 1fr;
+    }
+    .display-text {
+        font-size: 4rem;
+        margin-bottom: 20px;
+    }
+    .project-image {
+        height: 300px;
+    }
 }
 
 /* Accordion */
@@ -373,12 +588,21 @@ footer .form-control { color: #fff; border-bottom: 1px solid #555; }
 }
 
 /* Responsive */
+@media (max-width: 1024px) {
+    .desktop-only { display: none; }
+    .hero-title { font-size: 10vw; }
+}
+
 @media (max-width: 768px) {
     .h1 { font-size: 2.5rem; }
-    .hero-main h1 { font-size: 18vw; }
     .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
     .menu-content { grid-template-columns: 1fr; }
     .menu-links { align-items: flex-start; text-align: left; }
     .menu-link { font-size: 2.5rem; }
     .project-image { height: 300px; }
+
+    .hero-title-wrapper { flex-direction: column; }
+    .hero-image-wrapper { position: relative; width: 80vw; margin: 20px auto; transform: none; left: auto; top: auto; }
+    .hero-overlays { position: relative; height: auto; padding: 20px; }
+    .hero-services-list, .hero-description, .hero-badge { position: relative; left: auto; right: auto; bottom: auto; text-align: left; margin-bottom: 20px; }
 }

@@ -11,71 +11,123 @@
     <!-- Header -->
     <header>
         <div class="container header-inner">
-            <a href="/" class="logo">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-                BROG&reg;
-            </a>
-            <div class="header-contact text-sm hidden-mobile">
-                Hello@brog.com
+            <a href="#" class="logo">BROG®</a>
+
+            <div class="header-contact desktop-only">
+                <div class="contact-item">
+                    <span class="label">EMAIL</span>
+                    <span class="value">Hello@brog.com</span>
+                </div>
+                <div class="contact-item">
+                    <span class="label">PHONE</span>
+                    <span class="value">(510) 895-6500</span>
+                </div>
+                <div class="contact-item">
+                    <span class="label">LOCATION</span>
+                    <span class="value">Based in London</span>
+                </div>
             </div>
+
+            <button class="menu-trigger" aria-label="Menu">
+                <div class="hamburger-box">
+                    <div class="hamburger-inner"></div>
+                </div>
+            </button>
         </div>
     </header>
 
-    <div class="menu-trigger">
-        Menu
-    </div>
-
     <!-- Menu Overlay -->
     <div class="menu-overlay">
+        <div class="menu-close">Close</div>
         <div class="menu-content">
             <div class="menu-info">
                 <div>
-                    <p class="uppercase">Email</p>
-                    <p>Hello@brog.com</p>
-                    <br>
-                    <p class="uppercase">Phone</p>
-                    <p>(510) 895-6500</p>
+                    <div class="text-sm uppercase mb-2">Email</div>
+                    <div class="h4">Hello@brog.com</div>
                 </div>
                 <div>
-                    <p class="uppercase">Location</p>
-                    <p>Based in London</p>
+                    <div class="text-sm uppercase mb-2">Phone</div>
+                    <div class="h4">(510) 895-6500</div>
                 </div>
-                <div class="socials flex gap-md">
-                     <a href="#">X.com ↗</a>
-                     <a href="#">Dribbble ↗</a>
-                     <a href="#">Instagram ↗</a>
-                     <a href="#">Linkedin ↗</a>
+                <div>
+                    <div class="text-sm uppercase mb-2">Location</div>
+                    <div class="h4">Based in London<br>United Kingdom</div>
+                </div>
+                <div class="socials">
+                    <a href="#" class="btn">Instagram</a>
+                    <a href="#" class="btn">Twitter</a>
                 </div>
             </div>
             <div class="menu-links">
-                <a href="/" class="menu-link">Home <span>↗</span></a>
-                <a href="/projects.html" class="menu-link">Projects <span>↗</span></a>
-                <a href="#services" class="menu-link">Services <span>↗</span></a>
-                <a href="/contact.html" class="menu-link">Contact <span>↗</span></a>
-                <a href="#faq" class="menu-link">FAQ <span>↗</span></a>
+                <a href="#home" class="menu-link">Home <span>01</span></a>
+                <a href="#projects" class="menu-link">Projects <span>02</span></a>
+                <a href="#services" class="menu-link">Services <span>03</span></a>
+                <a href="#about" class="menu-link">About <span>04</span></a>
+                <a href="#contact" class="menu-link">Contact <span>05</span></a>
             </div>
         </div>
     </div>
 
     <!-- Hero Section -->
-    <section class="hero-section container">
-        <div class="hero-top flex justify-between items-center reveal">
-            <div class="text-sm">Brog&reg;</div>
-            <div class="text-sm flex gap-md">
-                <span>BRANDING</span>
-                <span>DESIGN</span>
-                <span>DEVELOPMENT</span>
+    <section class="hero-section" id="home">
+        <div class="hero-bg-gradient"></div>
+        <div class="container hero-container">
+            <div class="hero-title-wrapper">
+                <h1 class="hero-title left">BROG®</h1>
+                <div class="hero-image-wrapper">
+                    <!-- Placeholder for the 'Two dark-skinned models' -->
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2864&auto=format&fit=crop" alt="Brog Studio Models" class="hero-img">
+                </div>
+                <h1 class="hero-title right">STUDIO</h1>
+            </div>
+
+            <div class="hero-overlays">
+                <div class="hero-services-list">
+                    <ul>
+                        <li>BRANDING</li>
+                        <li>STRATEGY</li>
+                        <li>DIGITAL PRODUCT</li>
+                        <li>WEBSITES</li>
+                        <li>MARKETING</li>
+                    </ul>
+                </div>
+
+                <div class="hero-description">
+                    <p>WE HELP COMPANIES AND FOUNDERS BUILD STRONG, MEMORABLE BRANDS THAT CONNECT WITH THEIR AUDIENCE.</p>
+                </div>
+
+                <div class="hero-badge">
+                    <span>MADE IN FRAMER</span>
+                </div>
             </div>
         </div>
+    </section>
 
-        <div class="hero-main reveal">
-            <h1>Brog<br>Studio&reg;</h1>
-        </div>
+    <!-- Section 01: Commitment -->
+    <section class="section container" id="commitment">
+        <div class="grid-2 reveal items-center">
+            <div class="commitment-image">
+                 <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=2000&auto=format&fit=crop" alt="Our Commitment" style="width:100%; border-radius: 4px;">
+            </div>
+            <div class="commitment-content">
+                <div class="text-sm mb-4">(01) Our Commitment</div>
+                <h2 class="h2 mb-6">Consistent quality in every project, blending innovative Design</h2>
+                <p class="text-lg mb-12">We create digital experiences where design meets purpose — blending innovation with clarity. Every interaction is crafted to feel seamless, intuitive, and meaningful.</p>
 
-        <div class="hero-bottom grid-2 reveal">
-            <div></div>
-            <div class="text-lg">
-                We build business solutions that drive real growth — efficient, scalable, and profit-focused.
+                <div class="flex gap-md justify-between" style="max-width: 80%;">
+                    <div>
+                        <div class="h2">190</div>
+                        <div class="text-sm">Client<br>Revenue</div>
+                    </div>
+                    <div>
+                        <div class="h2">92</div>
+                        <div class="text-sm">Client<br>Retention</div>
+                    </div>
+                    <div>
+                        <div class="h2">32%</div>
+                        <div class="text-sm">individuals<br>Rate</div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -98,56 +150,40 @@
         </div>
     </div>
 
-    <!-- Section 01: Commitment -->
-    <section class="section container">
-        <div class="section-header reveal">
-            <span class="section-number">(01)</span>
-            <span class="h3">Our Commitment</span>
-        </div>
-        <div class="grid-2 reveal">
-            <div class="h2">Consistent quality in every project, blending innovative Design.</div>
-            <div>
-                <p class="text-lg mb-4">We create digital experiences where design meets purpose — blending innovation with clarity. Every interaction is crafted to feel seamless, intuitive, and meaningful.</p>
-                <br>
-                <div class="grid-2">
-                    <div>
-                        <div class="h2">0</div>
-                        <div class="text-sm">Client Revenue</div>
-                    </div>
-                    <div>
-                        <div class="h2">0%</div>
-                        <div class="text-sm">Client Retention</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Section 02: Projects -->
-    <section class="section container">
-        <div class="section-header reveal">
-            <span class="section-number">(02)</span>
-            <span class="h3">Projects</span>
-            <a href="/projects.html" class="btn">View All Works</a>
+    <section class="section container" id="projects">
+        <div class="project-header-grid reveal mb-12">
+            <div class="project-header-left">
+                <span class="section-number block mb-4">(02) PROJECTS</span>
+                <h2 class="display-text">Latest<br>Works</h2>
+            </div>
+            <div class="project-header-right">
+                <p class="text-lg mb-8" style="max-width: 400px;">We craft digital products that speak for themselves — simple, fast, and user-focused. Here’s a look at how we turn challenges into seamless design solutions.</p>
+                <a href="/projects.html" class="btn pill-btn">View All Works ↗</a>
+            </div>
         </div>
 
-        <!-- Project 1 -->
-        <a href="/urban-glow.html" class="project-card reveal">
-            <img src="https://framerusercontent.com/images/FtLqkZe3KwZWnfRLOTtcw7gbCMg.png?width=3072&height=3072" class="project-image" alt="Urban Glow">
-            <div class="project-info">
-                <span class="h3">Urban Glow</span>
-                <span class="text-sm">Portfolio — 2025</span>
-            </div>
-        </a>
+        <div class="separator-line reveal mb-12"></div>
 
-        <!-- Project 2 -->
-        <a href="/projects.html" class="project-card reveal">
-            <img src="https://framerusercontent.com/images/cAZRVl7cb12y0JvqyBTcP8X8Y.png?width=1024&height=853" class="project-image" alt="Lunaris Health">
-            <div class="project-info">
-                <span class="h3">Lunaris Health</span>
-                <span class="text-sm">Web Design — 2025</span>
-            </div>
-        </a>
+        <div class="grid-2 reveal">
+            <!-- Project 1 -->
+            <a href="/urban-glow.html" class="project-card">
+                <img src="https://framerusercontent.com/images/FtLqkZe3KwZWnfRLOTtcw7gbCMg.png?width=3072&height=3072" class="project-image" alt="Urban Glow">
+                <div class="project-info">
+                    <span class="h3">Urban Glow</span>
+                    <span class="text-sm">Portfolio — 2025</span>
+                </div>
+            </a>
+
+            <!-- Project 2 -->
+            <a href="/projects.html" class="project-card">
+                <img src="https://framerusercontent.com/images/cAZRVl7cb12y0JvqyBTcP8X8Y.png?width=1024&height=853" class="project-image" alt="Lunaris Health">
+                <div class="project-info">
+                    <span class="h3">Lunaris Health</span>
+                    <span class="text-sm">Web Design — 2025</span>
+                </div>
+            </a>
+        </div>
     </section>
 
     <!-- Section 03: Why Choose Brog -->
