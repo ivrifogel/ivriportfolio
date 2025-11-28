@@ -3,91 +3,156 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brog Studio - Digital Agency</title>
+    <title>Ivri Fogel - Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: 'Inter', sans-serif; font-optical-sizing: auto; cursor: none; }
+        /* Menu Overlay Styles */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #0a0a0a;
+            color: white;
+            z-index: 40; /* Below nav (50) */
+            transform: translateY(-100%);
+            transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .menu-overlay.active {
+            transform: translateY(0);
+        }
+        .cursor-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #333;
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+            will-change: top, left, transform;
+        }
         .text-huge { font-size: clamp(3rem, 13vw, 14rem); line-height: 0.8; }
         .text-big { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
-        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Smooth fade in for elements */
-        .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(20px); }
-        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        /* FAQ Animation */
+        details > p {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease-out, opacity 0.3s ease-out;
+            overflow: hidden;
+            opacity: 0;
+        }
+        details[open] > p {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            margin-top: 1rem; /* spacing when open */
+        }
+
+        html.lenis, html.lenis body {
+          height: auto;
+        }
+
+        .lenis.lenis-smooth {
+          scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+          overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+          overflow: hidden;
+        }
+
+        .lenis.lenis-scrolling iframe {
+          pointer-events: none;
+        }
     </style>
 </head>
 <body class="antialiased text-black bg-white selection:bg-black selection:text-white">
 
     <!-- NAVIGATION -->
-    <nav class="fixed top-0 w-full z-50 flex justify-between items-start p-6 md:p-8 text-xs md:text-sm mix-blend-difference text-white">
-        <a href="" class="flex items-center gap-2 font-bold text-lg tracking-tight cursor-pointer">
+    <nav id="main-nav" class="fixed top-0 w-full z-50 flex justify-between items-start p-6 md:p-8 text-xs md:text-sm mix-blend-difference text-white transition-colors duration-300">
+        <a href="index.html" class="flex items-center gap-2 font-bold text-lg tracking-tight cursor-pointer">
             <div class="relative w-5 h-5">
-                <div class="absolute inset-0 bg-white rounded-full"></div>
-                <div class="absolute top-1/2 left-0 w-full h-0.5 bg-black"></div>
+                <div class="absolute inset-0 bg-white rounded-full transition-colors duration-300" id="logo-bg"></div>
+                <div class="absolute top-1/2 left-0 w-full h-0.5 bg-black transition-colors duration-300" id="logo-line"></div>
             </div>
-            BROG®
+            Ivri Fogel
         </a>
 
-        <div class="hidden md:flex gap-12 text-gray-200">
-            <div>
-                <p class="opacity-60 mb-1">Email</p>
-                <a href="mailto:Hello@brog.com" class="hover:text-white transition">Hello@brog.com</a>
+        <div class="flex gap-12 items-start">
+            <div id="nav-info" class="hidden md:flex gap-12 text-white text-right transition-opacity duration-300">
+                <div>
+                    <p class="opacity-80 mb-1">Email</p>
+                    <a href="mailto:Hello@ivrifogel.com" class="hover:text-gray-300 transition">Hello@ivrifogel.com</a>
+                </div>
+                <div>
+                    <p class="opacity-80 mb-1">Location</p>
+                    <p>Based in London</p>
+                </div>
             </div>
-            <div>
-                <p class="opacity-60 mb-1">Phone</p>
-                <a href="tel:5108956500" class="hover:text-white transition">(510) 895-6500</a>
-            </div>
-            <div>
-                <p class="opacity-60 mb-1">Location</p>
-                <p>Based in London</p>
-            </div>
-        </div>
 
-        <button class="flex flex-col gap-1.5 items-end cursor-pointer group">
-            <div class="w-8 h-0.5 bg-white transition-all group-hover:w-10"></div>
-            <div class="w-6 h-0.5 bg-white transition-all group-hover:w-10"></div>
-        </button>
+            <button id="menu-btn" class="flex flex-col gap-1.5 items-end cursor-pointer group">
+                <div class="w-8 h-0.5 bg-white transition-all group-hover:w-10 menu-line"></div>
+                <div class="w-6 h-0.5 bg-white transition-all group-hover:w-10 menu-line"></div>
+            </button>
+        </div>
     </nav>
 
-    <!-- 01. HERO SECTION -->
-    <header class="relative w-full h-screen bg-[#0a192f] text-white overflow-hidden flex flex-col justify-end pb-12 px-6 md:px-10">
-        <!-- Background & Overlay -->
-        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2864&auto=format&fit=crop"
-             alt="Hero Background"
-             class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay">
-        <div class="absolute inset-0 bg-gradient-to-b from-[#0f172a]/30 to-[#0f172a]/90"></div>
+    <!-- MENU OVERLAY -->
+    <div id="menu-overlay" class="menu-overlay">
+        <nav class="flex flex-col gap-8 text-center text-4xl md:text-6xl font-bold tracking-tighter">
+            <a href="index.html" class="hover:text-gray-400 transition-colors">Home</a>
+            <a href="projects.html" class="hover:text-gray-400 transition-colors">Work</a>
+            <a href="about.html" class="hover:text-gray-400 transition-colors">About</a>
+            <a href="contact.html" class="hover:text-gray-400 transition-colors">Contact</a>
+        </nav>
+    </div>
 
-        <!-- Blue glow effect at bottom -->
-        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-blue-900/40 to-transparent"></div>
+    <!-- 01. HERO SECTION -->
+    <header class="relative w-full h-screen bg-black text-white overflow-hidden flex flex-col justify-end pb-12 px-6 md:px-10">
+        <!-- Background & Overlay -->
+        <img src="assets/images/NZD-Portfolio-Hero-S.jpg"
+             alt="Hero Background"
+             class="absolute inset-0 w-full h-full object-cover opacity-100">
 
         <!-- Content -->
-        <div class="relative z-10 w-full max-w-[1600px] mx-auto">
+        <div class="relative z-10 w-full max-w-[1280px] mx-auto">
             <!-- Giant Title -->
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-white/20 pb-10 mb-10">
-                <h1 class="text-huge font-semibold tracking-tighter leading-none">Brog®</h1>
-                <h1 class="text-huge font-semibold tracking-tighter leading-none text-right self-end">Studio</h1>
+            <div class="flex flex-col items-center justify-center pb-20 text-center">
+                <h1 class="text-huge font-semibold tracking-tighter leading-none text-white">Ivri Fogel</h1>
             </div>
 
             <!-- Bottom Grid -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
-                <div class="md:col-span-5 text-xl md:text-3xl font-medium leading-snug space-y-1 uppercase tracking-wide">
+                <div class="md:col-span-4 text-xl md:text-2xl font-medium leading-snug space-y-2 uppercase tracking-wide text-white text-left">
                     <p>Branding</p>
                     <p>Design</p>
                     <p>Development</p>
                     <p>Photography</p>
-                    <p>Marketing</p>
                 </div>
 
                 <!-- Spacer -->
-                <div class="hidden md:block md:col-span-2">
-                    <div class="w-3 h-3 bg-white rounded-full"></div>
+                <div class="hidden md:block md:col-span-4">
                 </div>
 
-                <div class="md:col-span-5">
-                    <p class="text-lg md:text-2xl leading-relaxed font-light text-gray-200">
+                <div class="md:col-span-4 text-left md:text-right">
+                    <p class="text-lg md:text-xl leading-relaxed font-light text-white">
                         We build business solutions that drive real growth — <br class="hidden md:block">
                         efficient, scalable, and profit-focused.
                     </p>
@@ -97,13 +162,13 @@
     </header>
 
     <!-- 02. OUR COMMITMENT -->
-    <section class="py-24 px-6 md:px-10 bg-white max-w-[1600px] mx-auto">
+    <section class="py-24 px-6 md:px-10 bg-white max-w-[1280px] mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24 items-center">
-            <!-- Left Image -->
-            <div class="aspect-[4/5] overflow-hidden relative group">
-                 <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=2550&auto=format&fit=crop"
+            <!-- Left Image (Smaller size as requested) -->
+            <div class="w-full md:w-[80%] mx-auto aspect-[3/4] overflow-hidden relative rounded-2xl">
+                 <img id="commitment-image" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=2550&auto=format&fit=crop"
                       alt="Commitment"
-                      class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700 ease-in-out">
+                      class="w-full h-full object-cover transition duration-1000 ease-in-out">
             </div>
 
             <!-- Right Content -->
@@ -121,15 +186,15 @@
                 <!-- Stats -->
                 <div class="grid grid-cols-3 gap-8 pt-8 border-t border-gray-200">
                     <div>
-                        <h3 class="text-4xl md:text-5xl font-medium">190</h3>
+                        <h3 class="text-6xl md:text-8xl font-bold tracking-tighter" data-target="190">0</h3>
                         <p class="text-xs md:text-sm text-gray-500 mt-2 font-mono uppercase">Client<br>Revenue</p>
                     </div>
                     <div>
-                        <h3 class="text-4xl md:text-5xl font-medium">92</h3>
+                        <h3 class="text-6xl md:text-8xl font-bold tracking-tighter" data-target="92">0</h3>
                         <p class="text-xs md:text-sm text-gray-500 mt-2 font-mono uppercase">Client<br>Retention</p>
                     </div>
                     <div>
-                        <h3 class="text-4xl md:text-5xl font-medium">32%</h3>
+                        <h3 class="text-6xl md:text-8xl font-bold tracking-tighter"><span data-target="32">0</span>%</h3>
                         <p class="text-xs md:text-sm text-gray-500 mt-2 font-mono uppercase">Individuals<br>Rate</p>
                     </div>
                 </div>
@@ -137,8 +202,19 @@
         </div>
 
         <!-- Logo Marquee -->
-        <div class="mt-24 pt-10 border-t border-gray-200 overflow-hidden">
-            <div class="flex justify-between items-center opacity-30 grayscale gap-16 overflow-x-auto hide-scrollbar pb-4">
+        <div class="mt-24 pt-10 border-t border-gray-200 overflow-hidden relative">
+            <div class="flex gap-16 w-[200%] animate-marquee opacity-30 grayscale items-center">
+                <!-- Set 1 -->
+                <i data-lucide="layers" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="zap" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="hexagon" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="triangle" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="circle" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="box" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="droplet" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="anchor" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="aperture" class="w-8 h-8 flex-shrink-0"></i>
+                <!-- Set 2 (Duplicate) -->
                 <i data-lucide="layers" class="w-8 h-8 flex-shrink-0"></i>
                 <i data-lucide="zap" class="w-8 h-8 flex-shrink-0"></i>
                 <i data-lucide="hexagon" class="w-8 h-8 flex-shrink-0"></i>
@@ -153,11 +229,11 @@
     </section>
 
     <!-- 03. LATEST WORKS -->
-    <section class="py-24 px-6 md:px-10 bg-white max-w-[1600px] mx-auto">
+    <section class="py-24 px-6 md:px-10 bg-white max-w-[1280px] mx-auto">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 gap-8">
             <div class="max-w-xl">
                 <span class="text-xs font-mono tracking-widest text-gray-500 block mb-4 uppercase">(02) Projects</span>
-                <h2 class="text-big font-medium tracking-tight leading-none">Latest<br>Works</h2>
+                <h2 class="text-big font-bold tracking-tight leading-none">Latest<br>Works</h2>
             </div>
             <div class="max-w-md text-right md:text-left">
                 <p class="text-gray-600 mb-8 text-lg">We craft digital products that speak for themselves — simple, fast, and user-focused. Here's a look at how we turn challenges into seamless design solutions.</p>
@@ -171,43 +247,43 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
             <!-- Item 1 -->
             <a href="urban-glow.html" class="group cursor-pointer">
-                <div class="aspect-[4/3] bg-gray-100 overflow-hidden mb-4 relative">
+                <div class="aspect-square bg-gray-100 overflow-hidden mb-4 relative rounded-2xl">
                     <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
                 </div>
-                <div class="flex justify-between items-center border-t border-black pt-4">
+                <div class="flex justify-between items-center pt-4">
                     <h3 class="text-xl font-medium">Urban Glow</h3>
                     <span class="text-sm font-mono">2025</span>
                 </div>
             </a>
             <!-- Item 2 -->
-            <a href="projects.html" class="group cursor-pointer">
-                <div class="aspect-[4/3] bg-red-900 overflow-hidden mb-4 relative">
+            <a href="lunaris-health.html" class="group cursor-pointer">
+                <div class="aspect-square bg-red-900 overflow-hidden mb-4 relative rounded-2xl">
                     <img src="https://images.unsplash.com/photo-1618331835717-801e976710b2?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
                     <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
                          <div class="w-12 h-2 bg-white rounded-full"></div>
                     </div>
                 </div>
-                <div class="flex justify-between items-center border-t border-black pt-4">
+                <div class="flex justify-between items-center pt-4">
                     <h3 class="text-xl font-medium">Lunaris Health</h3>
                     <span class="text-sm font-mono">2025</span>
                 </div>
             </a>
             <!-- Item 3 -->
-            <a href="projects.html" class="group cursor-pointer">
-                <div class="aspect-[4/3] bg-green-200 overflow-hidden mb-4">
+            <a href="voltara.html" class="group cursor-pointer">
+                <div class="aspect-square bg-green-200 overflow-hidden mb-4 rounded-2xl">
                     <img src="https://images.unsplash.com/photo-1596484552993-8b77054f9d63?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
                 </div>
-                <div class="flex justify-between items-center border-t border-black pt-4">
+                <div class="flex justify-between items-center pt-4">
                     <h3 class="text-xl font-medium">Voltara</h3>
                     <span class="text-sm font-mono">2025</span>
                 </div>
             </a>
             <!-- Item 4 -->
-            <a href="projects.html" class="group cursor-pointer">
-                <div class="aspect-[4/3] bg-gray-800 overflow-hidden mb-4">
+            <a href="lumeo.html" class="group cursor-pointer">
+                <div class="aspect-square bg-gray-800 overflow-hidden mb-4 rounded-2xl">
                     <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
                 </div>
-                <div class="flex justify-between items-center border-t border-black pt-4">
+                <div class="flex justify-between items-center pt-4">
                     <h3 class="text-xl font-medium">Lumeo</h3>
                     <span class="text-sm font-mono">2024</span>
                 </div>
@@ -215,14 +291,14 @@
         </div>
     </section>
 
-    <!-- 04. WHY CHOOSE BROG -->
-    <section class="py-24 px-6 md:px-10 bg-white max-w-[1600px] mx-auto">
+    <!-- 04. WHY CHOOSE IVRI -->
+    <section class="py-24 px-6 md:px-10 bg-white max-w-[1280px] mx-auto">
         <div class="flex flex-col md:flex-row justify-between mb-24 items-end">
             <div>
-                <span class="text-xs font-mono tracking-widest text-gray-500 block mb-4 uppercase">(03) Why Choose Brog</span>
-                <h2 class="text-big font-medium tracking-tight">Why Brog?</h2>
+                <span class="text-xs font-mono tracking-widest text-gray-500 block mb-4 uppercase">(03) Why Choose Me</span>
+                <h2 class="text-big font-bold tracking-tight">Why Me?</h2>
             </div>
-            <div class="w-full md:w-80 h-48 rounded-xl overflow-hidden mt-8 md:mt-0 relative">
+            <div class="w-full md:w-80 h-48 rounded-2xl overflow-hidden mt-8 md:mt-0 relative">
                 <img src="https://images.unsplash.com/photo-1502323777036-f29e3972d82f?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-90">
                 <div class="absolute inset-0 bg-black/10"></div>
             </div>
@@ -258,13 +334,13 @@
 
     <!-- 05. SERVICES (DARK MODE) -->
     <section class="py-32 px-6 md:px-10 bg-[#080808] text-white">
-        <div class="max-w-[1600px] mx-auto">
+        <div class="max-w-[1280px] mx-auto">
             <span class="text-xs font-mono tracking-widest text-gray-400 block mb-6 uppercase">(04) Our Services</span>
-            <h2 class="text-big font-medium tracking-tight mb-24">Services</h2>
+            <h2 class="text-big font-bold tracking-tight mb-24">Services</h2>
 
             <div class="border-t border-gray-800">
                 <!-- Row 1 -->
-                <div class="grid grid-cols-1 md:grid-cols-12 py-16 border-b border-gray-800 gap-8 group hover:bg-white/5 transition px-2">
+                <div class="grid grid-cols-1 md:grid-cols-12 py-16 border-b border-gray-800 gap-8 px-2">
                     <div class="md:col-span-1 text-sm font-mono text-gray-500 pt-2">01</div>
                     <div class="md:col-span-4">
                         <h3 class="text-3xl font-medium mb-4">Art Direction</h3>
@@ -272,15 +348,15 @@
                     </div>
                     <div class="md:col-span-7 flex flex-wrap gap-3 content-start justify-start md:justify-end">
                         <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">Visual Concept</span>
-                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Style Development</span>
-                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Campaign Art</span>
-                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Creative Direction</span>
-                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Photography</span>
+                        <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">Style Development</span>
+                        <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">Campaign Art</span>
+                        <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">Creative Direction</span>
+                        <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">Photography</span>
                     </div>
                 </div>
 
                 <!-- Row 2 -->
-                <div class="grid grid-cols-1 md:grid-cols-12 py-16 border-b border-gray-800 gap-8 group hover:bg-white/5 transition px-2">
+                <div class="grid grid-cols-1 md:grid-cols-12 py-16 border-b border-gray-800 gap-8 px-2">
                     <div class="md:col-span-1 text-sm font-mono text-gray-500 pt-2">02</div>
                     <div class="md:col-span-4">
                         <h3 class="text-3xl font-medium mb-4">Brand Identity</h3>
@@ -288,14 +364,14 @@
                     </div>
                     <div class="md:col-span-7 flex flex-wrap gap-3 content-start justify-start md:justify-end">
                         <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">Animation Strategy</span>
-                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Storyboarding</span>
-                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">2D / 3D Motion</span>
-                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Visual Effects</span>
+                        <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">Storyboarding</span>
+                        <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">2D / 3D Motion</span>
+                        <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">Visual Effects</span>
                     </div>
                 </div>
 
                  <!-- Row 3 -->
-                 <div class="grid grid-cols-1 md:grid-cols-12 py-16 border-b border-gray-800 gap-8 group hover:bg-white/5 transition px-2">
+                 <div class="grid grid-cols-1 md:grid-cols-12 py-16 border-b border-gray-800 gap-8 px-2">
                     <div class="md:col-span-1 text-sm font-mono text-gray-500 pt-2">03</div>
                     <div class="md:col-span-4">
                         <h3 class="text-3xl font-medium mb-4">Motion Direction</h3>
@@ -303,8 +379,8 @@
                     </div>
                     <div class="md:col-span-7 flex flex-wrap gap-3 content-start justify-start md:justify-end">
                         <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">Visual Concept</span>
-                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Style Development</span>
-                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Campaign Art</span>
+                        <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">Style Development</span>
+                        <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">Campaign Art</span>
                     </div>
                 </div>
             </div>
@@ -312,15 +388,15 @@
     </section>
 
     <!-- 06. FAQ -->
-    <section class="py-24 px-6 md:px-10 bg-white max-w-[1600px] mx-auto">
+    <section class="py-24 px-6 md:px-10 bg-white max-w-[1280px] mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <div>
                 <span class="text-xs font-mono tracking-widest text-gray-500 block mb-6 uppercase">(05) FAQ</span>
-                <h2 class="text-big font-medium tracking-tight leading-[0.9]">Frequently<br>Asked<br>Questions</h2>
+                <h2 class="text-big font-bold tracking-tight leading-[0.9]">Frequently<br>Asked<br>Questions</h2>
             </div>
 
             <div class="divide-y divide-gray-200">
-                <details class="group py-8 cursor-pointer">
+                <details class="group py-5 cursor-pointer">
                     <summary class="flex justify-between items-center list-none">
                         <p class="text-xl font-medium group-hover:text-gray-600 transition">What is your typical turnaround time?</p>
                         <span class="text-2xl font-light transform group-open:rotate-45 transition">+</span>
@@ -328,7 +404,7 @@
                     <p class="mt-4 text-gray-500 leading-relaxed">We typically deliver initial concepts within 2 weeks, with full project completion varying between 4-8 weeks depending on complexity.</p>
                 </details>
 
-                <details class="group py-8 cursor-pointer">
+                <details class="group py-5 cursor-pointer">
                     <summary class="flex justify-between items-center list-none">
                         <p class="text-xl font-medium group-hover:text-gray-600 transition">Do you offer custom design solutions?</p>
                         <span class="text-2xl font-light transform group-open:rotate-45 transition">+</span>
@@ -336,7 +412,7 @@
                     <p class="mt-4 text-gray-500 leading-relaxed">Yes, everything we create is bespoke to your brand needs. We don't use templates.</p>
                 </details>
 
-                <details class="group py-8 cursor-pointer">
+                <details class="group py-5 cursor-pointer">
                     <summary class="flex justify-between items-center list-none">
                         <p class="text-xl font-medium group-hover:text-gray-600 transition">What industries do you specialize in?</p>
                         <span class="text-2xl font-light transform group-open:rotate-45 transition">+</span>
@@ -344,7 +420,7 @@
                     <p class="mt-4 text-gray-500 leading-relaxed">We work across Tech, Fashion, Fintech, and Lifestyle sectors primarily, but love a challenge in new spaces.</p>
                 </details>
 
-                <details class="group py-8 cursor-pointer">
+                <details class="group py-5 cursor-pointer">
                     <summary class="flex justify-between items-center list-none">
                         <p class="text-xl font-medium group-hover:text-gray-600 transition">Can you handle both design and development?</p>
                         <span class="text-2xl font-light transform group-open:rotate-45 transition">+</span>
@@ -352,7 +428,7 @@
                     <p class="mt-4 text-gray-500 leading-relaxed">Absolutely. We are a full-service studio offering end-to-end design and engineering.</p>
                 </details>
 
-                <details class="group py-8 cursor-pointer">
+                <details class="group py-5 cursor-pointer">
                     <summary class="flex justify-between items-center list-none">
                         <p class="text-xl font-medium group-hover:text-gray-600 transition">Do you provide post-launch support?</p>
                         <span class="text-2xl font-light transform group-open:rotate-45 transition">+</span>
@@ -365,7 +441,7 @@
 
     <!-- 07. FOOTER / CONTACT -->
     <footer class="bg-[#050505] text-white pt-24 px-6 md:px-10 pb-6">
-        <div class="max-w-[1600px] mx-auto">
+        <div class="max-w-[1280px] mx-auto">
             <!-- Social Links Top -->
             <div class="flex gap-8 text-sm mb-20 font-mono text-gray-400">
                 <a href="#" class="hover:text-white transition">X.com ↗</a>
@@ -406,7 +482,7 @@
                     <div>
                         <h4 class="text-gray-500 text-xs mb-6 uppercase tracking-wider">Navigation</h4>
                         <ul class="space-y-4 text-sm">
-                            <li><a href="" class="hover:text-gray-300 transition">Home ↗</a></li>
+                            <li><a href="index.html" class="hover:text-gray-300 transition">Home ↗</a></li>
                             <li><a href="projects.html" class="hover:text-gray-300 transition">Projects ↗</a></li>
                             <li><a href="contact.html" class="hover:text-gray-300 transition">Contact ↗</a></li>
                         </ul>
@@ -414,9 +490,8 @@
                     <div>
                         <h4 class="text-gray-500 text-xs mb-6 uppercase tracking-wider">Priority</h4>
                         <ul class="space-y-4 text-sm">
-                            <li><a href="#" class="hover:text-gray-300 transition">Terms And Conditions ↗</a></li>
-                            <li><a href="#" class="hover:text-gray-300 transition">Privacy & Policy ↗</a></li>
-                            <li><a href="#" class="hover:text-gray-300 transition">404 ↗</a></li>
+                            <li><a href="terms.html" class="hover:text-gray-300 transition">Terms And Conditions ↗</a></li>
+                            <li><a href="privacy.html" class="hover:text-gray-300 transition">Privacy & Policy ↗</a></li>
                         </ul>
                     </div>
                 </div>
@@ -424,22 +499,77 @@
 
             <!-- Big Footer Text -->
             <div class="pt-10 overflow-hidden relative select-none">
-                <h1 class="text-[13vw] font-bold tracking-tighter text-center whitespace-nowrap leading-none">
-                    <span class="text-[#333]">Design / Development</span> <span class="text-[#1a1a1a]">BROG®</span>
-                </h1>
-            </div>
-
-            <div class="flex justify-end mt-4">
-                <div class="bg-white text-black text-[10px] px-3 py-1.5 rounded font-bold flex items-center gap-1">
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                    Made in Framer
+                <div class="w-full overflow-hidden">
+                    <h1 class="text-[13vw] font-bold tracking-tighter whitespace-nowrap leading-none animate-marquee-text text-center" style="width: max-content;">
+                        <span class="text-[#333]">Design / Development</span> <span class="text-[#1a1a1a]">IVRI FOGEL /</span> <span class="text-[#333]">Design / Development</span> <span class="text-[#1a1a1a]">IVRI FOGEL /</span>
+                    </h1>
                 </div>
             </div>
+
         </div>
     </footer>
 
+    <!-- Cursor Dot -->
+    <div id="cursor-dot" class="cursor-dot"></div>
+
+    <style>
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 20s linear infinite;
+        }
+        .animate-marquee-text {
+            animation: marquee 30s linear infinite reverse;
+        }
+    </style>
+
     <script>
-        lucide.createIcons();
+        // Image Cycling
+        const images = [
+            "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=2550&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2550&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2550&auto=format&fit=crop"
+        ];
+        let currentImageIndex = 0;
+        const commitmentImage = document.getElementById('commitment-image');
+
+        setInterval(() => {
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            commitmentImage.src = images[currentImageIndex];
+        }, 1500);
+
+        // Stats Count Up
+        const stats = document.querySelectorAll('[data-target]');
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    const increment = target / 50; // Speed control
+
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + increment);
+                            setTimeout(updateCount, 40);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCount();
+                    statsObserver.unobserve(counter);
+                }
+            });
+        }, observerOptions);
+
+        stats.forEach(stat => statsObserver.observe(stat));
     </script>
+    <script src="assets/js/global.js"></script>
 </body>
 </html>
