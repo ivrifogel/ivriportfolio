@@ -3,41 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brog Studio - Projects</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Projects - Brog Studio</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+    <!-- Header -->
     <header>
-        <div class="logo">BROG®</div>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="faq.html">FAQ</a></li>
-            </ul>
-        </nav>
+        <div class="container header-inner">
+            <a href="/" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+                BROG&reg;
+            </a>
+            <div class="header-contact text-sm hidden-mobile">
+                Hello@brog.com
+            </div>
+        </div>
     </header>
 
-    <main>
-        <section class="projects">
-            <h2>Our Work</h2>
-            <div class="gallery">
-                <img src="https://via.placeholder.com/400x300" alt="project">
-                <img src="https://via.placeholder.com/400x300" alt="project">
-                <img src="https://via.placeholder.com/400x300" alt="project">
-                <img src="https://via.placeholder.com/400x300" alt="project">
-                <img src="https://via.placeholder.com/400x300" alt="project">
-                <img src="https://via.placeholder.com/400x300" alt="project">
-            </div>
-        </section>
-    </main>
+    <div class="menu-trigger">
+        Menu
+    </div>
 
+    <!-- Menu Overlay -->
+    <div class="menu-overlay">
+        <div class="menu-content">
+            <div class="menu-info">
+                <div>
+                    <p class="uppercase">Email</p>
+                    <p>Hello@brog.com</p>
+                </div>
+                <div class="socials flex gap-md">
+                     <a href="#">X.com ↗</a>
+                     <a href="#">Instagram ↗</a>
+                </div>
+            </div>
+            <div class="menu-links">
+                <a href="/" class="menu-link">Home <span>↗</span></a>
+                <a href="/projects.html" class="menu-link">Projects <span>↗</span></a>
+                <a href="/#services" class="menu-link">Services <span>↗</span></a>
+                <a href="/contact.html" class="menu-link">Contact <span>↗</span></a>
+            </div>
+        </div>
+    </div>
+
+    <section class="container" style="padding-top: 150px;">
+        <h1 class="h1 mb-8">Selected Works</h1>
+
+        <div class="grid-2">
+            <!-- Project 1 -->
+            <a href="/urban-glow.html" class="project-card reveal">
+                <img src="https://framerusercontent.com/images/FtLqkZe3KwZWnfRLOTtcw7gbCMg.png?width=3072&height=3072" class="project-image" alt="Urban Glow">
+                <div class="project-info">
+                    <span class="h3">Urban Glow</span>
+                    <span class="text-sm">Portfolio — 2025</span>
+                </div>
+            </a>
+
+            <!-- Project 2 -->
+            <a href="#" class="project-card reveal">
+                <img src="https://framerusercontent.com/images/cAZRVl7cb12y0JvqyBTcP8X8Y.png?width=1024&height=853" class="project-image" alt="Lunaris Health">
+                <div class="project-info">
+                    <span class="h3">Lunaris Health</span>
+                    <span class="text-sm">Web Design — 2025</span>
+                </div>
+            </a>
+             <!-- Project 3 -->
+            <a href="#" class="project-card reveal">
+                <img src="https://framerusercontent.com/images/ENQulVrcO6bJqZGZdxbv3zX18.png?width=1024&height=853" class="project-image" alt="Voltara">
+                <div class="project-info">
+                    <span class="h3">Voltara</span>
+                    <span class="text-sm">Design — 2025</span>
+                </div>
+            </a>
+
+            <!-- Project 4 -->
+            <a href="#" class="project-card reveal">
+                <img src="https://framerusercontent.com/images/kwiEPVb1yAyGWAYc0oUsCtvMdg.png?width=2912&height=1632" class="project-image" alt="Lumeo">
+                <div class="project-info">
+                    <span class="h3">Lumeo</span>
+                    <span class="text-sm">Visual Identity — 2024</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2023 Brog Studio. All rights reserved.</p>
+        <div class="container">
+             <div class="flex justify-between">
+                <div>&copy; 2025 BROG&reg; . All rights reserved.</div>
+            </div>
+        </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="js/script.js"></script>
 </body>
 </html>
