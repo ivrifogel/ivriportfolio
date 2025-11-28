@@ -3,88 +3,443 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brog Studio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Brog Studio - Digital Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .text-huge { font-size: clamp(3rem, 13vw, 14rem); line-height: 0.8; }
+        .text-big { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Smooth fade in for elements */
+        .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(20px); }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+    </style>
 </head>
-<body>
-    <header>
-        <div class="logo">BROG®</div>
-        <nav>
-            <ul>
-                <li><a href="#">Email</a></li>
-                <li><a href="#">Phone</a></li>
-                <li><a href="#">Location</a></li>
-            </ul>
-        </nav>
+<body class="antialiased text-black bg-white selection:bg-black selection:text-white">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 flex justify-between items-start p-6 md:p-8 text-xs md:text-sm mix-blend-difference text-white">
+        <a href="" class="flex items-center gap-2 font-bold text-lg tracking-tight cursor-pointer">
+            <div class="relative w-5 h-5">
+                <div class="absolute inset-0 bg-white rounded-full"></div>
+                <div class="absolute top-1/2 left-0 w-full h-0.5 bg-black"></div>
+            </div>
+            BROG®
+        </a>
+
+        <div class="hidden md:flex gap-12 text-gray-200">
+            <div>
+                <p class="opacity-60 mb-1">Email</p>
+                <a href="mailto:Hello@brog.com" class="hover:text-white transition">Hello@brog.com</a>
+            </div>
+            <div>
+                <p class="opacity-60 mb-1">Phone</p>
+                <a href="tel:5108956500" class="hover:text-white transition">(510) 895-6500</a>
+            </div>
+            <div>
+                <p class="opacity-60 mb-1">Location</p>
+                <p>Based in London</p>
+            </div>
+        </div>
+
+        <button class="flex flex-col gap-1.5 items-end cursor-pointer group">
+            <div class="w-8 h-0.5 bg-white transition-all group-hover:w-10"></div>
+            <div class="w-6 h-0.5 bg-white transition-all group-hover:w-10"></div>
+        </button>
+    </nav>
+
+    <!-- 01. HERO SECTION -->
+    <header class="relative w-full h-screen bg-[#0a192f] text-white overflow-hidden flex flex-col justify-end pb-12 px-6 md:px-10">
+        <!-- Background & Overlay -->
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2864&auto=format&fit=crop"
+             alt="Hero Background"
+             class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0f172a]/30 to-[#0f172a]/90"></div>
+
+        <!-- Blue glow effect at bottom -->
+        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-blue-900/40 to-transparent"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 w-full max-w-[1600px] mx-auto">
+            <!-- Giant Title -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-white/20 pb-10 mb-10">
+                <h1 class="text-huge font-semibold tracking-tighter leading-none">Brog®</h1>
+                <h1 class="text-huge font-semibold tracking-tighter leading-none text-right self-end">Studio</h1>
+            </div>
+
+            <!-- Bottom Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+                <div class="md:col-span-5 text-xl md:text-3xl font-medium leading-snug space-y-1 uppercase tracking-wide">
+                    <p>Branding</p>
+                    <p>Design</p>
+                    <p>Development</p>
+                    <p>Photography</p>
+                    <p>Marketing</p>
+                </div>
+
+                <!-- Spacer -->
+                <div class="hidden md:block md:col-span-2">
+                    <div class="w-3 h-3 bg-white rounded-full"></div>
+                </div>
+
+                <div class="md:col-span-5">
+                    <p class="text-lg md:text-2xl leading-relaxed font-light text-gray-200">
+                        We build business solutions that drive real growth — <br class="hidden md:block">
+                        efficient, scalable, and profit-focused.
+                    </p>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <main>
-        <section class="hero" style="background-image: url('images/IOJt5fgB3Aq1kSZsd5Ceo1vFVo.png');">
-            <h1>Brog Studio®</h1>
-            <p id="date"></p>
-            <p id="time"></p>
-            <ul>
-                <li><a href="#">X.com</a></li>
-                <li><a href="#">Dribble</a></li>
-                <li><a href="#">Instagram</a></li>
-                <li><a href="#">Linkedin</a></li>
-            </ul>
-        </section>
-
-        <section class="who-we-are hidden">
-            <h2>Who We Are</h2>
-            <p>We are a digital design and branding agency based in London. We create amazing experiences for our clients.</p>
-        </section>
-
-        <section class="services hidden">
-            <h2>Our Services</h2>
-            <ul>
-                <li>Branding</li>
-                <li>UI/UX Design</li>
-                <li>Web Development</li>
-                <li>Mobile App Development</li>
-            </ul>
-        </section>
-
-        <section class="logos">
-            <div class="logos-slider">
-                <img src="https://via.placeholder.com/150x50" alt="logo">
-                <img src="https://via.placeholder.com/150x50" alt="logo">
-                <img src="https://via.placeholder.com/150x50" alt="logo">
-                <img src="https://via.placeholder.com/150x50" alt="logo">
-                <img src="https://via.placeholder.com/150x50" alt="logo">
-                <img src="https://via.placeholder.com/150x50" alt="logo">
+    <!-- 02. OUR COMMITMENT -->
+    <section class="py-24 px-6 md:px-10 bg-white max-w-[1600px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24 items-center">
+            <!-- Left Image -->
+            <div class="aspect-[4/5] overflow-hidden relative group">
+                 <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=2550&auto=format&fit=crop"
+                      alt="Commitment"
+                      class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700 ease-in-out">
             </div>
-        </section>
 
-        <section class="our-work hidden">
-            <h2>Our Work</h2>
-            <div class="gallery">
-                <img src="https://via.placeholder.com/400x300" alt="project">
-                <img src="https://via.placeholder.com/400x300" alt="project">
-                <img src="https://via.placeholder.com/400x300" alt="project">
-                <img src="https://via.placeholder.com/400x300" alt="project">
+            <!-- Right Content -->
+            <div class="space-y-12">
+                <span class="text-xs font-mono tracking-widest text-gray-500 uppercase">(01) Our Commitment</span>
+
+                <h2 class="text-4xl md:text-6xl font-medium tracking-tight leading-[1.1]">
+                    Consistent quality in every project, blending innovative Design
+                </h2>
+
+                <p class="text-gray-600 text-lg md:text-xl leading-relaxed max-w-lg">
+                    We create digital experiences where design meets purpose — blending innovation with clarity. Every interaction is crafted to feel seamless, intuitive, and meaningful.
+                </p>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-8 pt-8 border-t border-gray-200">
+                    <div>
+                        <h3 class="text-4xl md:text-5xl font-medium">190</h3>
+                        <p class="text-xs md:text-sm text-gray-500 mt-2 font-mono uppercase">Client<br>Revenue</p>
+                    </div>
+                    <div>
+                        <h3 class="text-4xl md:text-5xl font-medium">92</h3>
+                        <p class="text-xs md:text-sm text-gray-500 mt-2 font-mono uppercase">Client<br>Retention</p>
+                    </div>
+                    <div>
+                        <h3 class="text-4xl md:text-5xl font-medium">32%</h3>
+                        <p class="text-xs md:text-sm text-gray-500 mt-2 font-mono uppercase">Individuals<br>Rate</p>
+                    </div>
+                </div>
             </div>
-        </section>
+        </div>
 
-        <section class="testimonials hidden">
-            <h2>What Our Clients Say</h2>
-            <blockquote>
-                <p>"Brog Studio is the best design agency I've ever worked with. They are creative, professional, and always deliver on time."</p>
-                <cite>John Doe, CEO of Example Inc.</cite>
-            </blockquote>
-        </section>
+        <!-- Logo Marquee -->
+        <div class="mt-24 pt-10 border-t border-gray-200 overflow-hidden">
+            <div class="flex justify-between items-center opacity-30 grayscale gap-16 overflow-x-auto hide-scrollbar pb-4">
+                <i data-lucide="layers" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="zap" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="hexagon" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="triangle" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="circle" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="box" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="droplet" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="anchor" class="w-8 h-8 flex-shrink-0"></i>
+                <i data-lucide="aperture" class="w-8 h-8 flex-shrink-0"></i>
+            </div>
+        </div>
+    </section>
 
-        <section class="cta hidden">
-            <h2>Let's work together</h2>
-            <a href="#">Get in touch</a>
-        </section>
-    </main>
+    <!-- 03. LATEST WORKS -->
+    <section class="py-24 px-6 md:px-10 bg-white max-w-[1600px] mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 gap-8">
+            <div class="max-w-xl">
+                <span class="text-xs font-mono tracking-widest text-gray-500 block mb-4 uppercase">(02) Projects</span>
+                <h2 class="text-big font-medium tracking-tight leading-none">Latest<br>Works</h2>
+            </div>
+            <div class="max-w-md text-right md:text-left">
+                <p class="text-gray-600 mb-8 text-lg">We craft digital products that speak for themselves — simple, fast, and user-focused. Here's a look at how we turn challenges into seamless design solutions.</p>
+                <a href="projects.html" class="inline-flex items-center px-6 py-3 border border-black rounded-full text-xs font-bold tracking-wide hover:bg-black hover:text-white transition uppercase">
+                    View All Works <span class="ml-2">↗</span>
+                </a>
+            </div>
+        </div>
 
-    <footer>
-        <p>&copy; 2023 Brog Studio. All rights reserved.</p>
+        <!-- Project Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
+            <!-- Item 1 -->
+            <a href="urban-glow.html" class="group cursor-pointer">
+                <div class="aspect-[4/3] bg-gray-100 overflow-hidden mb-4 relative">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                </div>
+                <div class="flex justify-between items-center border-t border-black pt-4">
+                    <h3 class="text-xl font-medium">Urban Glow</h3>
+                    <span class="text-sm font-mono">2025</span>
+                </div>
+            </a>
+            <!-- Item 2 -->
+            <a href="projects.html" class="group cursor-pointer">
+                <div class="aspect-[4/3] bg-red-900 overflow-hidden mb-4 relative">
+                    <img src="https://images.unsplash.com/photo-1618331835717-801e976710b2?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
+                         <div class="w-12 h-2 bg-white rounded-full"></div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center border-t border-black pt-4">
+                    <h3 class="text-xl font-medium">Lunaris Health</h3>
+                    <span class="text-sm font-mono">2025</span>
+                </div>
+            </a>
+            <!-- Item 3 -->
+            <a href="projects.html" class="group cursor-pointer">
+                <div class="aspect-[4/3] bg-green-200 overflow-hidden mb-4">
+                    <img src="https://images.unsplash.com/photo-1596484552993-8b77054f9d63?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                </div>
+                <div class="flex justify-between items-center border-t border-black pt-4">
+                    <h3 class="text-xl font-medium">Voltara</h3>
+                    <span class="text-sm font-mono">2025</span>
+                </div>
+            </a>
+            <!-- Item 4 -->
+            <a href="projects.html" class="group cursor-pointer">
+                <div class="aspect-[4/3] bg-gray-800 overflow-hidden mb-4">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                </div>
+                <div class="flex justify-between items-center border-t border-black pt-4">
+                    <h3 class="text-xl font-medium">Lumeo</h3>
+                    <span class="text-sm font-mono">2024</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- 04. WHY CHOOSE BROG -->
+    <section class="py-24 px-6 md:px-10 bg-white max-w-[1600px] mx-auto">
+        <div class="flex flex-col md:flex-row justify-between mb-24 items-end">
+            <div>
+                <span class="text-xs font-mono tracking-widest text-gray-500 block mb-4 uppercase">(03) Why Choose Brog</span>
+                <h2 class="text-big font-medium tracking-tight">Why Brog?</h2>
+            </div>
+            <div class="w-full md:w-80 h-48 rounded-xl overflow-hidden mt-8 md:mt-0 relative">
+                <img src="https://images.unsplash.com/photo-1502323777036-f29e3972d82f?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-90">
+                <div class="absolute inset-0 bg-black/10"></div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+            <!-- Col 1 -->
+            <div class="space-y-4">
+                <div class="mb-4"><i data-lucide="refresh-cw" class="w-8 h-8 text-black"></i></div>
+                <h3 class="text-xl font-medium">Strategy & Research</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">We begin by shaping tailored strategies and performing in-depth research to reveal critical insights.</p>
+            </div>
+            <!-- Col 2 -->
+            <div class="space-y-4">
+                 <div class="mb-4"><i data-lucide="pen-tool" class="w-8 h-8 text-black"></i></div>
+                <h3 class="text-xl font-medium">Design & Prototype</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">We transform ideas into engaging designs and functional prototypes that bring your vision to life.</p>
+            </div>
+            <!-- Col 3 -->
+            <div class="space-y-4">
+                 <div class="mb-4"><i data-lucide="layout" class="w-8 h-8 text-black"></i></div>
+                <h3 class="text-xl font-medium">Build, Test & Optimize</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">We craft reliable solutions, perform thorough testing, and fine-tune for top performance.</p>
+            </div>
+            <!-- Col 4 -->
+            <div class="space-y-4">
+                 <div class="mb-4"><i data-lucide="rocket" class="w-8 h-8 text-black"></i></div>
+                <h3 class="text-xl font-medium">Launch & Support</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">We launch with precision and provide ongoing support to help your product grow.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05. SERVICES (DARK MODE) -->
+    <section class="py-32 px-6 md:px-10 bg-[#080808] text-white">
+        <div class="max-w-[1600px] mx-auto">
+            <span class="text-xs font-mono tracking-widest text-gray-400 block mb-6 uppercase">(04) Our Services</span>
+            <h2 class="text-big font-medium tracking-tight mb-24">Services</h2>
+
+            <div class="border-t border-gray-800">
+                <!-- Row 1 -->
+                <div class="grid grid-cols-1 md:grid-cols-12 py-16 border-b border-gray-800 gap-8 group hover:bg-white/5 transition px-2">
+                    <div class="md:col-span-1 text-sm font-mono text-gray-500 pt-2">01</div>
+                    <div class="md:col-span-4">
+                        <h3 class="text-3xl font-medium mb-4">Art Direction</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed max-w-sm">Creative and cohesive art direction that defines your brand's visual story. We craft impactful aesthetics.</p>
+                    </div>
+                    <div class="md:col-span-7 flex flex-wrap gap-3 content-start justify-start md:justify-end">
+                        <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">Visual Concept</span>
+                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Style Development</span>
+                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Campaign Art</span>
+                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Creative Direction</span>
+                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Photography</span>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="grid grid-cols-1 md:grid-cols-12 py-16 border-b border-gray-800 gap-8 group hover:bg-white/5 transition px-2">
+                    <div class="md:col-span-1 text-sm font-mono text-gray-500 pt-2">02</div>
+                    <div class="md:col-span-4">
+                        <h3 class="text-3xl font-medium mb-4">Brand Identity</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed max-w-sm">Distinctive branding that reflects your core values and connects with your audience.</p>
+                    </div>
+                    <div class="md:col-span-7 flex flex-wrap gap-3 content-start justify-start md:justify-end">
+                        <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">Animation Strategy</span>
+                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Storyboarding</span>
+                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">2D / 3D Motion</span>
+                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Visual Effects</span>
+                    </div>
+                </div>
+
+                 <!-- Row 3 -->
+                 <div class="grid grid-cols-1 md:grid-cols-12 py-16 border-b border-gray-800 gap-8 group hover:bg-white/5 transition px-2">
+                    <div class="md:col-span-1 text-sm font-mono text-gray-500 pt-2">03</div>
+                    <div class="md:col-span-4">
+                        <h3 class="text-3xl font-medium mb-4">Motion Direction</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed max-w-sm">Dynamic motion design that adds life and emotion to your visuals. We guide movement and rhythm.</p>
+                    </div>
+                    <div class="md:col-span-7 flex flex-wrap gap-3 content-start justify-start md:justify-end">
+                        <span class="px-4 py-1.5 bg-white text-black rounded-full text-xs font-medium">Visual Concept</span>
+                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Style Development</span>
+                        <span class="px-4 py-1.5 border border-gray-700 rounded-full text-xs text-gray-300">Campaign Art</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06. FAQ -->
+    <section class="py-24 px-6 md:px-10 bg-white max-w-[1600px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div>
+                <span class="text-xs font-mono tracking-widest text-gray-500 block mb-6 uppercase">(05) FAQ</span>
+                <h2 class="text-big font-medium tracking-tight leading-[0.9]">Frequently<br>Asked<br>Questions</h2>
+            </div>
+
+            <div class="divide-y divide-gray-200">
+                <details class="group py-8 cursor-pointer">
+                    <summary class="flex justify-between items-center list-none">
+                        <p class="text-xl font-medium group-hover:text-gray-600 transition">What is your typical turnaround time?</p>
+                        <span class="text-2xl font-light transform group-open:rotate-45 transition">+</span>
+                    </summary>
+                    <p class="mt-4 text-gray-500 leading-relaxed">We typically deliver initial concepts within 2 weeks, with full project completion varying between 4-8 weeks depending on complexity.</p>
+                </details>
+
+                <details class="group py-8 cursor-pointer">
+                    <summary class="flex justify-between items-center list-none">
+                        <p class="text-xl font-medium group-hover:text-gray-600 transition">Do you offer custom design solutions?</p>
+                        <span class="text-2xl font-light transform group-open:rotate-45 transition">+</span>
+                    </summary>
+                    <p class="mt-4 text-gray-500 leading-relaxed">Yes, everything we create is bespoke to your brand needs. We don't use templates.</p>
+                </details>
+
+                <details class="group py-8 cursor-pointer">
+                    <summary class="flex justify-between items-center list-none">
+                        <p class="text-xl font-medium group-hover:text-gray-600 transition">What industries do you specialize in?</p>
+                        <span class="text-2xl font-light transform group-open:rotate-45 transition">+</span>
+                    </summary>
+                    <p class="mt-4 text-gray-500 leading-relaxed">We work across Tech, Fashion, Fintech, and Lifestyle sectors primarily, but love a challenge in new spaces.</p>
+                </details>
+
+                <details class="group py-8 cursor-pointer">
+                    <summary class="flex justify-between items-center list-none">
+                        <p class="text-xl font-medium group-hover:text-gray-600 transition">Can you handle both design and development?</p>
+                        <span class="text-2xl font-light transform group-open:rotate-45 transition">+</span>
+                    </summary>
+                    <p class="mt-4 text-gray-500 leading-relaxed">Absolutely. We are a full-service studio offering end-to-end design and engineering.</p>
+                </details>
+
+                <details class="group py-8 cursor-pointer">
+                    <summary class="flex justify-between items-center list-none">
+                        <p class="text-xl font-medium group-hover:text-gray-600 transition">Do you provide post-launch support?</p>
+                        <span class="text-2xl font-light transform group-open:rotate-45 transition">+</span>
+                    </summary>
+                    <p class="mt-4 text-gray-500 leading-relaxed">Yes, we offer monthly retainer packages to ensure your digital product remains up to date.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 07. FOOTER / CONTACT -->
+    <footer class="bg-[#050505] text-white pt-24 px-6 md:px-10 pb-6">
+        <div class="max-w-[1600px] mx-auto">
+            <!-- Social Links Top -->
+            <div class="flex gap-8 text-sm mb-20 font-mono text-gray-400">
+                <a href="#" class="hover:text-white transition">X.com ↗</a>
+                <a href="#" class="hover:text-white transition">Dribbble ↗</a>
+                <a href="#" class="hover:text-white transition">Instagram ↗</a>
+                <a href="#" class="hover:text-white transition">Linkedin ↗</a>
+                <div class="ml-auto bg-white text-black rounded-full p-1 cursor-pointer hover:bg-gray-200">
+                    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 border-b border-gray-800 pb-20">
+                <!-- Form -->
+                <div>
+                    <p class="text-sm text-gray-400 mb-2">Contact Us</p>
+                    <h3 class="text-4xl font-medium mb-10">Have a project in mind?</h3>
+
+                    <form class="space-y-8 max-w-md">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-2 uppercase tracking-wide">Email</label>
+                            <input type="email" placeholder="Your Email*" class="w-full bg-transparent border-b border-gray-800 py-3 text-lg focus:outline-none focus:border-white transition placeholder-gray-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-2 uppercase tracking-wide">Message</label>
+                            <textarea placeholder="Your message*" rows="1" class="w-full bg-transparent border-b border-gray-800 py-3 text-lg focus:outline-none focus:border-white transition placeholder-gray-600 resize-none"></textarea>
+                        </div>
+                        <button class="w-full bg-[#333] hover:bg-white hover:text-black transition text-white py-4 rounded-full mt-4 font-medium">Send a Message</button>
+                    </form>
+                </div>
+
+                <!-- Links -->
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-12 lg:pl-20 pt-10">
+                    <div>
+                        <h4 class="text-gray-500 text-xs mb-6 uppercase tracking-wider">Lets Talk</h4>
+                        <p class="mb-4 text-sm hover:text-gray-300 cursor-pointer transition">(510) 895-6500 ↗</p>
+                        <p class="text-sm hover:text-gray-300 cursor-pointer transition">Hello@brog.com ↗</p>
+                    </div>
+                    <div>
+                        <h4 class="text-gray-500 text-xs mb-6 uppercase tracking-wider">Navigation</h4>
+                        <ul class="space-y-4 text-sm">
+                            <li><a href="" class="hover:text-gray-300 transition">Home ↗</a></li>
+                            <li><a href="projects.html" class="hover:text-gray-300 transition">Projects ↗</a></li>
+                            <li><a href="contact.html" class="hover:text-gray-300 transition">Contact ↗</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-gray-500 text-xs mb-6 uppercase tracking-wider">Priority</h4>
+                        <ul class="space-y-4 text-sm">
+                            <li><a href="#" class="hover:text-gray-300 transition">Terms And Conditions ↗</a></li>
+                            <li><a href="#" class="hover:text-gray-300 transition">Privacy & Policy ↗</a></li>
+                            <li><a href="#" class="hover:text-gray-300 transition">404 ↗</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Big Footer Text -->
+            <div class="pt-10 overflow-hidden relative select-none">
+                <h1 class="text-[13vw] font-bold tracking-tighter text-center whitespace-nowrap leading-none">
+                    <span class="text-[#333]">Design / Development</span> <span class="text-[#1a1a1a]">BROG®</span>
+                </h1>
+            </div>
+
+            <div class="flex justify-end mt-4">
+                <div class="bg-white text-black text-[10px] px-3 py-1.5 rounded font-bold flex items-center gap-1">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    Made in Framer
+                </div>
+            </div>
+        </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
 </body>
 </html>
