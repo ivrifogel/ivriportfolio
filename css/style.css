@@ -1,0 +1,608 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --secondary-text: #555555;
+    --border-color: #e5e5e5;
+    --accent-color: #f4f4f4;
+
+    --menu-bg: #000000;
+    --menu-text: #ffffff;
+    --menu-secondary: #888888;
+
+    --font-main: 'Inter', sans-serif;
+
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 32px;
+    --spacing-xl: 64px;
+    --spacing-xxl: 120px;
+
+    /* Hero Specific */
+    --hero-text-color: #ffffff;
+    --hero-bg-start: #1a1a2e; /* Dark Blue placeholder */
+    --hero-bg-end: #000000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Typography Utilities */
+.h1 { font-size: 4rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+.h2 { font-size: 3rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.1; }
+.h3 { font-size: 2rem; font-weight: 500; }
+.h4 { font-size: 1.5rem; font-weight: 500; margin-bottom: 1rem; }
+.text-lg { font-size: 1.25rem; font-weight: 400; }
+.text-sm { font-size: 0.875rem; color: var(--secondary-text); }
+.uppercase { text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.875rem; }
+
+/* Layout Utilities */
+.container {
+    width: 92%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.section {
+    padding: var(--spacing-xxl) 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.grid { display: grid; gap: var(--spacing-lg); }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-md { gap: var(--spacing-md); }
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid var(--text-color);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    background: transparent;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+.btn:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+}
+
+/* -----------------------------------------------------------------
+   Header
+----------------------------------------------------------------- */
+header {
+    position: absolute; /* Sits on top of hero */
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 0;
+    z-index: 100;
+    background: transparent;
+    color: #fff; /* White text on hero */
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #fff;
+    letter-spacing: -0.02em;
+}
+
+/* Header Contact Blocks */
+.header-contact {
+    display: flex;
+    gap: 60px;
+}
+.contact-item {
+    display: flex;
+    flex-direction: column;
+}
+.contact-item .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 4px;
+}
+.contact-item .value {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.desktop-only {
+    display: flex;
+}
+
+/* Hamburger Menu Icon */
+.menu-trigger {
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 10px;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.hamburger-box {
+    width: 30px;
+    height: 14px;
+    position: relative;
+}
+.hamburger-inner {
+    top: 50%;
+    margin-top: -1px;
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #fff;
+    position: absolute;
+    transition: transform 0.15s ease;
+}
+.hamburger-inner::before, .hamburger-inner::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #fff;
+    position: absolute;
+}
+.hamburger-inner::before { top: -6px; }
+.hamburger-inner::after { bottom: -6px; display: none; /* Making it 2 lines as requested/implied or standard hamburger is 3, user said 'Menu' text before, now icon. 2 lines is common for modern */ }
+/* Wait, standard is 3 lines usually, but "Two lines" was in my thought process. I'll stick to a standard 2-line menu if that's the style.
+   Actually, let's make it 2 lines.
+*/
+.hamburger-inner {
+    background-color: transparent; /* Hide middle line if we want 2 lines? No, let's do top and bottom */
+}
+.hamburger-inner::before { top: -4px; background-color: #fff; }
+.hamburger-inner::after { top: 4px; background-color: #fff; display: block; }
+
+
+/* -----------------------------------------------------------------
+   Menu Overlay (Dark Theme)
+----------------------------------------------------------------- */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--menu-bg);
+    color: var(--menu-text);
+    z-index: 1500;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    transform: translateY(-100%);
+    transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.menu-overlay.active {
+    transform: translateY(0);
+}
+
+.menu-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100%;
+    padding-top: 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    justify-content: center;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.menu-link {
+    font-size: 4rem;
+    font-weight: 500;
+    color: var(--menu-text);
+    text-decoration: none;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.1;
+}
+
+.menu-link span {
+    font-size: 2rem;
+    font-weight: 300;
+}
+
+.menu-link:hover {
+    opacity: 0.7;
+}
+
+.menu-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--menu-secondary);
+    font-size: 0.9rem;
+}
+
+.menu-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: var(--menu-text);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* -----------------------------------------------------------------
+   Hero Section
+----------------------------------------------------------------- */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-bg-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1e3a8a 0%, #000000 70%); /* Deep blue to black */
+    z-index: -1;
+}
+
+.hero-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 80px; /* Space for header */
+}
+
+.hero-title-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    margin-top: 40px;
+}
+
+.hero-title {
+    font-size: 14vw; /* Massive */
+    font-weight: 700;
+    line-height: 0.8;
+    color: #fff;
+    z-index: 1; /* Behind image? Or in front? "Back to back" implies models are central. Let's put text slightly behind or inline */
+}
+
+.hero-image-wrapper {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2; /* Image on top of text or strictly between? */
+    width: 30vw; /* Adjust based on image aspect ratio */
+    max-width: 500px;
+}
+
+.hero-img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px; /* Optional */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.hero-overlays {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through */
+}
+
+.hero-services-list {
+    position: absolute;
+    left: 5%;
+    bottom: 15%;
+    text-align: left;
+    pointer-events: auto;
+}
+.hero-services-list li {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+}
+
+.hero-description {
+    position: absolute;
+    right: 5%;
+    bottom: 25%;
+    max-width: 300px;
+    text-align: right;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    pointer-events: auto;
+}
+
+.hero-badge {
+    position: absolute;
+    right: 5%;
+    bottom: 5%;
+    font-size: 0.75rem;
+    opacity: 0.6;
+    letter-spacing: 0.1em;
+}
+
+
+/* -----------------------------------------------------------------
+   Marquee
+----------------------------------------------------------------- */
+.marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 40px 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    background: #fff;
+}
+.marquee-content {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+}
+.marquee-content img {
+    display: inline-block;
+    height: 40px;
+    margin: 0 40px;
+    vertical-align: middle;
+    filter: grayscale(1);
+    opacity: 0.7;
+}
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* -----------------------------------------------------------------
+   Section General
+----------------------------------------------------------------- */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 60px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
+}
+.section-number {
+    font-family: monospace;
+    font-size: 1rem;
+    color: var(--secondary-text);
+}
+
+/* Projects Section Specifics */
+.project-header-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: flex-end;
+}
+
+.project-header-left {
+    /* Holds label and huge text */
+}
+
+.project-header-right {
+    padding-bottom: 10px; /* Optical alignment with huge text baseline */
+}
+
+.display-text {
+    font-size: 8vw; /* Large fluid type */
+    line-height: 0.9;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+}
+
+.mb-4 { margin-bottom: 16px; }
+.mb-8 { margin-bottom: 32px; }
+.mb-12 { margin-bottom: 64px; }
+.block { display: block; }
+
+.separator-line {
+    width: 100%;
+    height: 1px;
+    background: var(--border-color);
+    margin-bottom: 60px;
+}
+
+.pill-btn {
+    border-radius: 50px;
+    padding: 12px 32px;
+}
+
+/* Projects Cards */
+.project-card {
+    display: block;
+    /* Grid gap handles spacing */
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-image {
+    transform: scale(0.98);
+}
+
+.project-image {
+    width: 100%;
+    height: 400px; /* Smaller height for grid view */
+    object-fit: cover;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    background: #f0f0f0;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.project-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+/* Responsive adjustments for Projects */
+@media (max-width: 768px) {
+    .project-header-grid {
+        grid-template-columns: 1fr;
+    }
+    .display-text {
+        font-size: 4rem;
+        margin-bottom: 20px;
+    }
+    .project-image {
+        height: 300px;
+    }
+}
+
+/* Accordion */
+.accordion-item {
+    border-bottom: 1px solid var(--border-color);
+}
+.accordion-header {
+    padding: 24px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+.accordion-body {
+    padding-bottom: 24px;
+    color: var(--secondary-text);
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 24px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+.form-control {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-bottom: 1px solid var(--text-color);
+    background: transparent;
+    font-family: inherit;
+    font-size: 1.2rem;
+    outline: none;
+}
+.form-control:focus {
+    border-bottom: 2px solid var(--text-color);
+}
+
+/* Footer */
+footer {
+    padding: 80px 0;
+    background: #000;
+    color: #fff;
+}
+footer a { color: #fff; }
+footer .form-control { color: #fff; border-bottom: 1px solid #555; }
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .desktop-only { display: none; }
+    .hero-title { font-size: 10vw; }
+}
+
+@media (max-width: 768px) {
+    .h1 { font-size: 2.5rem; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .menu-content { grid-template-columns: 1fr; }
+    .menu-links { align-items: flex-start; text-align: left; }
+    .menu-link { font-size: 2.5rem; }
+    .project-image { height: 300px; }
+
+    .hero-title-wrapper { flex-direction: column; }
+    .hero-image-wrapper { position: relative; width: 80vw; margin: 20px auto; transform: none; left: auto; top: auto; }
+    .hero-overlays { position: relative; height: auto; padding: 20px; }
+    .hero-services-list, .hero-description, .hero-badge { position: relative; left: auto; right: auto; bottom: auto; text-align: left; margin-bottom: 20px; }
+}

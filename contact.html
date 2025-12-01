@@ -3,39 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brog Studio - Contact</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Contact - Brog Studio</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+    <!-- Header -->
     <header>
-        <div class="logo">BROG®</div>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="faq.html">FAQ</a></li>
-            </ul>
-        </nav>
+        <div class="container header-inner">
+            <a href="/" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+                BROG&reg;
+            </a>
+            <div class="header-contact text-sm hidden-mobile">
+                Hello@brog.com
+            </div>
+        </div>
     </header>
 
-    <main>
-        <section class="contact">
-            <h2>Contact Us</h2>
-            <form>
-                <input type="text" name="name" placeholder="Your Name" required>
-                <input type="email" name="email" placeholder="Your Email" required>
-                <textarea name="message" placeholder="Your Message" required></textarea>
-                <button type="submit">Send Message</button>
-            </form>
-        </section>
-    </main>
+    <div class="menu-trigger">
+        Menu
+    </div>
 
+    <!-- Menu Overlay -->
+    <div class="menu-overlay">
+        <div class="menu-content">
+            <div class="menu-links">
+                <a href="/" class="menu-link">Home <span>↗</span></a>
+                <a href="/projects.html" class="menu-link">Projects <span>↗</span></a>
+                <a href="/#services" class="menu-link">Services <span>↗</span></a>
+                <a href="/contact.html" class="menu-link">Contact <span>↗</span></a>
+            </div>
+        </div>
+    </div>
+
+    <section class="container" style="padding-top: 150px; min-height: 80vh;">
+        <div class="grid-2">
+            <div>
+                 <h1 class="h1 mb-8">Get in Touch</h1>
+                 <p class="text-lg mb-8">Have a project in mind? Let's build something great together.</p>
+
+                 <div class="mb-8">
+                     <p class="uppercase text-sm">Email</p>
+                     <p class="h3">Hello@brog.com</p>
+                 </div>
+
+                  <div class="mb-8">
+                     <p class="uppercase text-sm">Phone</p>
+                     <p class="h3">(510) 895-6500</p>
+                 </div>
+            </div>
+
+            <div>
+                 <form>
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" class="form-control" placeholder="Your Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-control" placeholder="Your Email">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea class="form-control" rows="4" placeholder="Tell us about your project"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2023 Brog Studio. All rights reserved.</p>
+        <div class="container">
+             <div class="flex justify-between">
+                <div>&copy; 2025 BROG&reg; . All rights reserved.</div>
+            </div>
+        </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="js/script.js"></script>
 </body>
 </html>
